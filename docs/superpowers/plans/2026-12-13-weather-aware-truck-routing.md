@@ -362,16 +362,17 @@ def test_offsets_monotonic_and_last_equals_duration():
 - `plan_trip(origin: LonLat, dest: LonLat, departure: datetime, load_lb: int, interval_mi: int) -> dict` — response JSON exactly as Part 1 contract. Route names `"Route A/B/C"` in Mapbox order before ranking; `id` = `"a"/"b"/"c"`; `geometry`/`timeline` from `simplify`; `arrival` = departure + duration; weather window `floor(departure)` … `ceil(arrival)`.
 - View: 400 serializer errors; `NoRouteError` → 422 `{"detail": str}`; `UpstreamError` → 502; weather gaps → checkpoint `level:"unknown"` + warning `"Weather unavailable for {n} checkpoint(s); they are excluded from risk scoring."`.
 
-- [ ] Step 1: Failing tests (monkeypatch `get_route_options` and `fetch_hourly` with fakes; freeze "now" via a `now()` helper in `plan.py` patched in tests):
+- [x] Step 1: Failing tests (monkeypatch `get_route_options` and `fetch_hourly` with fakes; freeze "now" via a `now()` helper in `plan.py` patched in tests):
   - happy path: 3 routes, exactly one `recommended: true`, ranks 1..3, every checkpoint has `eta` ending in `Z`, coverage sum per route ≈ `distance_mi`, `recommendation.reason` non-empty;
   - route with a 47 mph / 38,000 lb checkpoint is not recommended over a clean route;
   - validation: interval 30 → 400; load 0 → 400; departure yesterday → 400; departure +8 d → 400;
   - `NoRouteError` → 422 with detail (Review Focus 2);
   - `fetch_hourly` returns `{}` → 200, all checkpoints `unknown`, warning present (Review Focus 3);
   - departure `"2026-03-08T01:30:00-06:00"` → first checkpoint eta `"2026-03-08T07:30:00Z"` (Review Focus 5).
-- [ ] Step 2: Run → FAIL. Step 3: Implement. Step 4: Run full suite `python -m pytest -v` → PASS.
+- [x] Step 2: Run → FAIL. Step 3: Implement. Step 4: Run full suite `python -m pytest -v` → PASS.
 - [ ] Step 5: Manual check with real keys: `python manage.py runserver` then `curl -X POST localhost:8000/api/plan -H "Content-Type: application/json" -d @sample_plan.json` (Chicago→Denver) → 200, 2–3 routes, sane ETAs (~14–16 h).
-- [ ] Step 6: Commit `feat(api): /api/plan with checkpoint risk and recommendation`.
+  - Attempted 2026-12-13 with `backend/sample_plan.json`. Mapbox returned HTTP 401, so the endpoint returned HTTP 502 before routes could be scored.
+- [x] Step 6: Commit `feat(api): /api/plan with checkpoint risk and recommendation`.
 
 ### Task 9: Corridor heatmap + `/api/heatmap`
 

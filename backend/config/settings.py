@@ -33,6 +33,7 @@ CORS_ALLOWED_ORIGINS = env_list("CORS_ALLOWED_ORIGINS")
 APPEND_SLASH = False
 
 MAPBOX_TOKEN = os.getenv("MAPBOX_TOKEN", "")
+TRUCK_MAX_MPH = float(os.getenv("TRUCK_MAX_MPH", "65"))
 OPEN_METEO_BASE_URL = os.getenv("OPEN_METEO_BASE_URL", "https://api.open-meteo.com/v1/forecast")
 OPEN_METEO_API_KEY = os.getenv("OPEN_METEO_API_KEY", "")
 

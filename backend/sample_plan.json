@@ -1,0 +1,7 @@
+{
+  "origin": {"lat": 41.88, "lon": -87.63, "label": "Chicago, IL"},
+  "destination": {"lat": 39.74, "lon": -104.99, "label": "Denver, CO"},
+  "departure": "2026-12-14T08:00:00-06:00",
+  "load_lb": 38000,
+  "interval_mi": 25
+}
