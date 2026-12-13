@@ -1,0 +1,9 @@
+Django>=5.0,<6
+djangorestframework
+django-cors-headers
+requests
+gunicorn
+python-dotenv
+pytest
+pytest-django
+responses
