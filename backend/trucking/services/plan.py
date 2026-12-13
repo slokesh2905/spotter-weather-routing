@@ -6,7 +6,8 @@ from trucking.domain.ranking import rank, recommendation_reason, summarize
 from trucking.domain.risk import assess, level_name
 from trucking.geo.checkpoints import CheckpointPos, place_checkpoints
 from trucking.geo.geometry import LonLat, build_polyline, simplify
-from trucking.providers.open_meteo import HourlySeries, fetch_hourly, sample_at, snap
+from trucking.providers.nws import fetch_hourly
+from trucking.providers.weather import HourlySeries, sample_at, snap
 from trucking.providers.route_options import get_route_options
 
 

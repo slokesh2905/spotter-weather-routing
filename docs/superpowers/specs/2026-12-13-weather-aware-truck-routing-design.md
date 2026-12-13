@@ -137,3 +137,19 @@ Errors: 400 validation (departure in past / >7 d, load out of range, interval no
 
 ## Left to the builder
 Exact Tailwind styling, component breakdown, color hex values, play speed tuning, polyline simplification tolerance, thread-pool size.
+
+
+---
+
+## Amendment 1: weather source changed to the US NWS (approved 2026-12-13)
+
+Open-Meteo's free tier was exhausted on the hosted app (HTTP 429 on every batch). The user approved switching the weather source to the US National Weather Service (api.weather.gov) and these rules:
+
+- **Source:** NWS gridpoint forecasts. Each location is resolved once via `/points/{lat},{lon}` to a grid cell, cached 7 days. Each grid cell's forecast is fetched and cached 1 hour. Open-Meteo is removed.
+- **Units:** wind and gust km/h → mph (×0.621371). Rain and snow mm → inches (÷25.4). Classification thresholds are unchanged.
+- **Wind and gust:** NWS publishes one value per interval (1–21 h). Every hour in the interval takes that value.
+- **Rain and snow:** NWS publishes totals per interval (usually 4–6 h). Each total is spread evenly over its hours and expressed as in/hr. Hour labels follow the existing rule: rain and snow at the end of the hour they describe, so `ceil(t)` still selects the hour being driven through.
+- **Coverage:** wind and gust cover the 7-day departure window. Rain and snow only cover about 3 days ahead. Later hours are `unknown`, with the existing warning. Departure window unchanged.
+- **Gaps:** unknown weather stays `unknown` and is excluded from averages, as in the original spec.
+- **Identification:** NWS requires a `User-Agent`; the app sends the generic name `SpotterRouting/1.0`.
+- **Not changed:** risk thresholds, load rules, ranking, response fields, interval and load limits.

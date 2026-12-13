@@ -43,8 +43,9 @@ CSRF_COOKIE_SECURE = not DEBUG
 
 MAPBOX_TOKEN = os.getenv("MAPBOX_TOKEN", "")
 TRUCK_MAX_MPH = float(os.getenv("TRUCK_MAX_MPH", "65"))
-OPEN_METEO_BASE_URL = os.getenv("OPEN_METEO_BASE_URL", "https://api.open-meteo.com/v1/forecast")
-OPEN_METEO_API_KEY = os.getenv("OPEN_METEO_API_KEY", "")
+NWS_BASE_URL = os.getenv("NWS_BASE_URL", "https://api.weather.gov")
+# NWS asks API clients to identify themselves in the User-Agent header.
+NWS_USER_AGENT = os.getenv("NWS_USER_AGENT", "SpotterRouting/1.0")
 
 # CACHE_BACKEND=db shares one cache across gunicorn workers (table created by `createcachetable`).
 if os.getenv("CACHE_BACKEND") == "db":

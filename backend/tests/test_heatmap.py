@@ -4,7 +4,7 @@ import pytest
 import responses
 
 from trucking.geo.geometry import destination_point, haversine_mi
-from trucking.providers.open_meteo import HourlySeries, snap
+from trucking.providers.weather import HourlySeries, snap
 from trucking.services import heatmap, plan
 
 

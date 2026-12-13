@@ -4,7 +4,8 @@ from math import ceil, cos, floor, hypot, radians
 
 from trucking.domain.risk import assess
 from trucking.geo.geometry import EARTH_RADIUS_M, METERS_PER_MILE, LonLat, haversine_mi
-from trucking.providers.open_meteo import fetch_hourly, snap
+from trucking.providers.nws import fetch_hourly
+from trucking.providers.weather import snap
 
 
 def _grid_axis(low: float, high: float, step: float):

@@ -23,17 +23,17 @@ flowchart LR
     HEAT["services/heatmap<br/>corridor grid × 49 hourly frames"]
   end
   PLAN --> MB["Mapbox Directions"]
-  PLAN --> OM["Open-Meteo"]
-  HEAT --> OM
+  PLAN --> NWS["US National Weather Service"]
+  HEAT --> NWS
 ```
 
-Pure domain logic (`risk`, `checkpoints`, `ranking`) is separated from the HTTP providers (`mapbox`, `open_meteo`), so the rules are unit-tested without any network.
+Pure domain logic (`risk`, `checkpoints`, `ranking`) is separated from the HTTP providers (`mapbox`, `nws`), so the rules are unit-tested without any network.
 
 ```
 backend/trucking/
   domain/     risk.py, ranking.py          # classification, load rules, ranking, reasons
   geo/        geometry.py, checkpoints.py  # polyline maths, checkpoint placement, coverage
-  providers/  mapbox.py, route_options.py, open_meteo.py
+  providers/  mapbox.py, route_options.py, nws.py, weather.py
   services/   plan.py, heatmap.py
   api/        serializers.py, views.py, urls.py
 frontend/src/
@@ -63,9 +63,12 @@ The brief leaves several things open. Every call below is deliberate, implemente
 
 ### Weather inputs
 
-- **Sustained wind, not gusts.** Classification uses Open-Meteo `wind_speed_10m` (sustained, mph). `wind_gusts_10m` is displayed for information only, because the brief's wind table is expressed as wind speed, not gust speed.
-- **Hour selection.** For an ETA `t`, wind uses the hourly value nearest `t`. Rain and snow use the row at `ceil(t)`, because Open-Meteo reports them as sums over the *preceding* hour, so that row describes the hour the truck is driving through.
-- **Units.** Requests use `wind_speed_unit=mph`, `precipitation_unit=inch` and `timezone=UTC`. Snow is the `snowfall` value in inches over the preceding hour.
+- **Sustained wind, not gusts.** Classification uses the NWS sustained `windSpeed` (converted km/h → mph). The NWS `windGust` is displayed for information only, because the brief's wind table is expressed as wind speed, not gust speed.
+- **Hour selection.** For an ETA `t`, wind uses the hour nearest `t`. Rain and snow use the row at `ceil(t)`, which is the hour the truck is driving through.
+- **Wind and gust intervals.** NWS reports wind as one value per interval (1 to 21 hours long). Every hour in an interval gets that value, so a sudden change inside an interval is not visible. This is the main accuracy trade-off of using the NWS.
+- **Rain and snow intervals.** NWS reports rain and snow as totals per interval (usually 4 to 6 hours, in mm). Each total is spread evenly across the hours it covers and converted to inches per hour, so a short, heavy burst can look milder than it was.
+- **Forecast coverage.** Wind and gusts cover the full 7-day departure window. Rain and snow are only published for about 3 days ahead (at the time of writing, to 16 Dec 12:00 UTC for Chicago). Later hours have no rain or snow data, so their checkpoints are `unknown` and the response carries a warning. Departures up to about 3 days ahead are fully scored.
+- **Units.** NWS reports km/h and mm. Both are converted to mph and inches, so the risk thresholds are unchanged.
 
 ### Routes, ETAs and coverage
 
@@ -88,17 +91,17 @@ The brief leaves several things open. Every call below is deliberate, implemente
 ### Corridor heatmap
 
 - **Band.** The corridor is a band around the origin→destination straight line, with half-width `max(50 mi, 20% of the straight-line distance)`, extended 30 mi past each end. It is independent of the routes, which is why it can load in parallel.
-- **Grid.** Spacing is chosen so the band holds at most 120 points (minimum 0.25°), with points snapped to the grid. This keeps the free Open-Meteo quota workable; a Chicago → Denver corridor is about 110 points.
+- **Grid.** Spacing is chosen so the band holds at most 120 points (minimum 0.25°), with points snapped to the grid. This keeps the number of NWS requests down; a Chicago → Denver corridor is about 110 points.
 - **Frames.** 49 hourly frames: hour 0 is the departure floored to the hour, through hour 48. The default layer is combined risk with the load rules applied. A dropdown switches to raw Wind, Rain or Snow.
 - **Slider semantics.** Hour 0 is the departure time. The truck marker shows where the selected route's truck is at `departure + hour`, and is hidden after arrival.
 
 ### Scope and limits
 
 - **US only.** Address autocomplete is restricted to the US. Trips that cannot be routed (for example Honolulu → Denver, or an identical origin and destination) return HTTP 422 with a readable message.
-- **Departure window.** Departure must be between 15 minutes ago and 7 days ahead. That keeps `departure + 48 h` and all ETAs inside Open-Meteo's 16-day forecast horizon.
+- **Departure window.** Departure must be between 15 minutes ago and 7 days ahead. That keeps `departure + 48 h` and all ETAs inside the NWS forecast horizon for wind (rain and snow are shorter, see Weather inputs).
 - **Units.** mph, inches and pounds throughout. Load must be 1–80,000 lb. Spacing must be 10, 25 or 50 mi.
 - **Time zones.** The API normalises any departure offset to UTC and returns ISO-8601 `Z` timestamps. The UI shows browser-local times with the zone labelled.
-- **Open-Meteo quota and caching.** The free tier allows roughly 10,000 location-calls a day, so caching matters. Requests are batched (up to 100 coordinates), made in parallel, and cached for 1 hour. The key is the coordinate snapped to 0.1° plus the forecast window, so neighbouring checkpoints share one lookup. On Render the cache is a database table (`CACHE_BACKEND=db`), so both gunicorn workers share it. On a 429 or 5xx the app serves the cache if it has the data, and otherwise marks the checkpoints `unknown` and shows a warning. The request still succeeds. `OPEN_METEO_BASE_URL` and `OPEN_METEO_API_KEY` switch it to a paid tier.
+- **NWS requests and caching.** Each location is looked up once to find its NWS grid cell (cached for 7 days), then each grid cell's forecast is fetched once and cached for 1 hour. Nearby points share a grid cell (about 2.5 km), so they share one forecast request. The NWS asks clients to identify themselves, so requests send a `User-Agent` (`NWS_USER_AGENT`). It has no API key and no published daily quota, but it rate-limits heavy use, so a cold trip makes many requests. Requests are batched (up to 100 coordinates), made in parallel, and cached for 1 hour. The key is the coordinate snapped to 0.1° plus the forecast window, so neighbouring checkpoints share one lookup. On Render the cache is a database table (`CACHE_BACKEND=db`), so both gunicorn workers share it. If a grid lookup fails, the affected checkpoints are `unknown` and the response carries a warning. The request still succeeds, and failures are logged with their HTTP status but never the URL or body.
 - **The cache is shared but not durable.** It is a database table on the free instance's disk, so a redeploy or restart empties it. Local development uses Django's local-memory cache. A paid Redis-style cache would be the next step if the quota became a problem again.
 
 ## Local setup
@@ -134,7 +137,7 @@ cd backend;  .\.venv\Scripts\Activate.ps1; python -m pytest -v
 cd frontend; npx vitest run; npm run build
 ```
 
-Backend tests cover the risk boundaries and load rules, checkpoint placement and coverage, ranking and its reasons, the weather client, route options, both endpoints and the production settings. They never touch the network: Mapbox and Open-Meteo are mocked with `responses`.
+Backend tests cover the risk boundaries and load rules, checkpoint placement and coverage, ranking and its reasons, the weather client, route options, both endpoints and the production settings. They never touch the network: Mapbox and NWS are mocked with `responses`.
 
 ## Deployment
 
@@ -151,8 +154,8 @@ The API runs on [Render](https://render.com) from [render.yaml](render.yaml). Th
 | `CORS_ALLOWED_ORIGINS` | the Vercel origin, e.g. `https://your-app.vercel.app` | Required. Comma separated, `https://`, no trailing slash. Add a custom domain here too if you use one. |
 | `DJANGO_SECRET_KEY` | generated | Created by `render.yaml` (`generateValue`). Don't set it by hand. |
 | `DEBUG` | `0` | Set by `render.yaml`. |
-| `OPEN_METEO_BASE_URL` | `https://api.open-meteo.com/v1/forecast` | Set by `render.yaml`. Change only for a paid tier. |
-| `OPEN_METEO_API_KEY` | _empty_ | Optional. Paid tier only. |
+| `NWS_USER_AGENT` | `SpotterRouting/1.0` | Set by `render.yaml`. NWS asks API clients to identify themselves. |
+| `NWS_BASE_URL` | `https://api.weather.gov` | Optional. Defaults to the public NWS API. |
 | `PYTHON_VERSION` | `3.12.6` | Set by `render.yaml`. |
 | `TRUCK_MAX_MPH` | `65` | Optional override of the speed cap. |
 

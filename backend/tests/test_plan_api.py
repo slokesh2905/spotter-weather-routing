@@ -1,10 +1,12 @@
 from datetime import UTC, datetime, timedelta
 
+import re
+
 import pytest
 import responses
 
 from trucking.geo.geometry import METERS_PER_MILE
-from trucking.providers import open_meteo
+from trucking.providers import nws, weather
 from trucking.providers.mapbox import NoRouteError, RawRoute, UpstreamError
 from trucking.services import plan
 
@@ -27,7 +29,7 @@ def route(mid_lat, seconds, source):
 def fair_weather(points, start, end):
     count = (end - start) // timedelta(hours=1) + 1
     times = [start + timedelta(hours=i) for i in range(count)]
-    return {p: open_meteo.HourlySeries(times, [10] * count, [60] * count, [0] * count, [0] * count)
+    return {p: weather.HourlySeries(times, [10] * count, [60] * count, [0] * count, [0] * count)
             for p in points}
 
 
@@ -129,14 +131,13 @@ def test_identical_endpoints_return_422(client, monkeypatch):
 
 @pytest.mark.parametrize("status", [429, 503])
 def test_weather_outage_returns_unknown_with_warning(client, providers, monkeypatch, settings, status):
-    settings.OPEN_METEO_BASE_URL = "https://weather.test/forecast"
-    settings.OPEN_METEO_API_KEY = ""
-    providers.get(settings.OPEN_METEO_BASE_URL, status=status)
-    monkeypatch.setattr(plan, "fetch_hourly", open_meteo.fetch_hourly)
+    settings.NWS_BASE_URL = "https://weather.test"
+    providers.add(responses.GET, re.compile(r"https://weather\.test/points/.*"), status=status)
+    monkeypatch.setattr(plan, "fetch_hourly", nws.fetch_hourly)
     response = post(client)
     assert response.status_code == 200
     payload = response.json()
-    assert len(providers.calls) == 1
+    assert providers.calls
     assert payload["warnings"] == ["Weather unavailable for 9 checkpoint(s); they are excluded from risk scoring."]
     for r in payload["routes"]:
         assert r["summary"]["avg_risk"] is None
