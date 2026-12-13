@@ -1,5 +1,6 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
 @import "./styles/tokens.css";
+@import "./styles/routes.css";
 
 body { @apply m-0 bg-navy font-sans text-white antialiased tabular-nums; }
 button, summary { cursor: pointer; }
@@ -28,8 +29,8 @@ button, summary { cursor: pointer; }
 .spacing-pill { @apply absolute inset-y-[3px] left-[3px] bg-action rounded-[9px] shadow-sm; width: calc((100% - 6px) / 3); transition: transform 200ms var(--ease-in-out); }
 .spacing-choice { @apply relative grid place-items-center rounded-option cursor-pointer text-base text-white; }
 .spacing-choice:has(:focus-visible) { outline: 2px solid var(--color-action); outline-offset: 2px; }
-.plan-button { @apply h-12 w-full rounded-panel bg-action text-action-ink font-extrabold hover:bg-action-hover disabled:bg-white/12 disabled:text-white/60 disabled:font-normal disabled:cursor-not-allowed; }
-.sample-button { @apply block min-h-11 mx-auto mt-2.5 px-2 text-base text-white hover:underline; }
+.plan-button { @apply h-12 w-full rounded-panel bg-action text-action-ink font-extrabold disabled:bg-white/12 disabled:text-white/60 disabled:font-normal disabled:cursor-not-allowed; }
+.sample-button { @apply block min-h-11 mx-auto mt-2.5 px-2 text-base text-white; }
 .risk-guide { @apply mx-5 mt-8 mb-6 rounded-panel bg-white/5; }
 .risk-guide summary { @apply flex items-center justify-between min-h-11 px-3.5 text-control font-bold; list-style: none; }
 .risk-guide summary::-webkit-details-marker { display: none; }

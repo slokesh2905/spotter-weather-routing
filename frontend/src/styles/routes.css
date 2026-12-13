@@ -1,0 +1,105 @@
+/* Trip results */
+.trip-chip { @apply sticky top-0 z-10 mx-5 mt-1 flex items-center gap-3 rounded-panel p-2 pl-3.5 text-small font-semibold; background: #1f3742; }
+.trip-chip span { flex: 1; }
+.trip-chip button { @apply min-h-11 rounded-field bg-white/10 px-3.5 text-action; }
+.result-panel { @apply px-5 pt-3; }
+.result-panel + .risk-guide { @apply mt-5; }
+.card-stack { position: relative; }
+.route-skeletons, .route-list { @apply grid gap-3; }
+.route-skeletons { opacity: 1; filter: blur(0); transition: opacity 200ms var(--ease-out), filter 200ms var(--ease-out), visibility 0s 200ms; }
+.card-stack[data-ready=true] .route-skeletons { position: absolute; inset: 0 0 auto; opacity: 0; filter: blur(2px); pointer-events: none; visibility: hidden; }
+.route-skeletons > div { @apply relative overflow-hidden h-44 bg-white/6 rounded-card; }
+.route-skeletons > div::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 7%), transparent); animation: route-shimmer 1.5s linear infinite; }
+.card-stack[data-ready=true] .route-skeletons > div::after { animation-play-state: paused; }
+.card-content { animation: card-reveal 200ms var(--ease-out) both; }
+.stagger-card { animation: route-enter 250ms var(--ease-out) backwards; }
+@keyframes route-shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+@keyframes card-reveal { from { opacity: 0; filter: blur(2px); } to { opacity: 1; filter: blur(0); } }
+@keyframes route-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+.route-card { @apply block w-full rounded-card bg-white/5 p-3.5 text-left; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 10%); }
+.route-card[aria-pressed=true] { @apply bg-action/10; box-shadow: inset 0 0 0 2px var(--color-action); }
+.route-heading { @apply flex flex-wrap items-center gap-2 text-body; }
+.route-letter { @apply grid size-6 place-items-center rounded-[7px] text-small; box-shadow: 0 0 0 1.5px rgb(255 255 255 / 70%); }
+.recommended { @apply ml-auto text-label text-amber-200 font-extrabold; }
+.detour-tag { @apply rounded-md bg-white/12 px-2 text-caption; }
+.route-stats, .average-risk { @apply block mt-2 text-small text-white/85; }
+.average-risk b { @apply ml-1 text-white; }
+.risk-bar { @apply flex h-2.5 gap-0.5 mt-2.5 overflow-hidden rounded-full; }
+.risk-bar span { min-width: 3px; flex-basis: 0; }
+.risk-caption { @apply block mt-1.5 text-caption text-white/80; }
+.risk-badges { @apply flex flex-wrap gap-1.5; }
+.risk-badges:not(:empty) { @apply mt-2; }
+.risk-badges > span, .level-badge { @apply inline-block px-2 py-0.5 rounded-option text-label font-extrabold; }
+.route-reason { @apply block mt-2.5 text-small font-semibold; }
+.route-note { @apply block mt-2 text-label text-white/80; }
+.warning-banner { @apply flex items-start gap-2.5 mb-3 px-3 py-2.5 rounded-panel text-small font-semibold text-amber-200 bg-amber-200/15; animation: notice-enter 220ms var(--ease-out); }
+.warning-banner button { @apply ml-auto shrink-0 size-11 -my-2.5 -mr-2 text-lg; }
+@keyframes notice-enter { from { opacity: 0; transform: translateY(-8px); } }
+.status-card { @apply rounded-card p-4 mb-3 text-body font-semibold; }
+.status-card p { @apply mt-2; }
+.status-card small { @apply block mt-1 text-label; }
+.status-card button { @apply mt-3.5 min-h-11 rounded-field bg-white text-ink px-4 font-bold; }
+.error-card { @apply bg-invalid/10 ring-1 ring-inset ring-invalid/35; }
+.error-card > span { @apply text-invalid text-title; }
+.waking-card { @apply bg-sky-300/10 ring-1 ring-inset ring-sky-300/35; }
+.spinner { @apply inline-block size-5 shrink-0 rounded-full border-2 border-current; border-right-color: transparent; animation: spin .55s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Map overlays */
+.map-overview { min-width: 0; isolation: isolate; overflow: hidden; }
+.risk-legend { @apply absolute top-4 right-4 w-53 px-3.5 py-3 text-small; }
+.risk-legend h2 { @apply mb-1.5 font-extrabold; }
+.risk-legend div { @apply flex items-center gap-2 font-semibold; line-height: 1.7; }
+.map-tools { @apply absolute right-4 top-[32%] grid gap-2; min-height: 0; }
+.map-tools button { @apply grid size-11 place-items-center rounded-full text-title font-bold; }
+.endpoint { @apply relative block size-4 rounded-full bg-navy border-[3px] border-white; }
+.map-letter { @apply grid size-5 place-items-center rounded-full border-2 border-white text-caption text-white font-extrabold; }
+.endpoint-1 { @apply rounded-[4px]; }
+.endpoint b { @apply absolute top-1/2 left-5 -translate-y-1/2 text-small font-extrabold text-ink whitespace-nowrap; paint-order: stroke fill; -webkit-text-stroke: 3px white; }
+.endpoint-1 b { left: auto; right: 1.25rem; }
+.map-progress { @apply absolute inset-x-0 top-0 h-[3px] overflow-hidden bg-ocean/20; }
+.map-progress::before { content: ''; display: block; width: 40%; height: 100%; background: var(--color-ocean); animation: plan-progress 1.2s var(--ease-in-out) infinite; }
+@keyframes plan-progress { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+.forecast-placeholder { @apply absolute bottom-4 inset-x-4 px-6 pt-3.5 pb-10 text-small font-semibold; }
+.forecast-row { @apply flex items-center gap-4; }
+.forecast-row button { @apply shrink-0 min-w-11 h-11 px-3 rounded-panel bg-white/90 opacity-50 shadow-sm cursor-not-allowed; }
+.forecast-track { @apply h-3 mt-4 overflow-hidden rounded-full bg-ink/10; }
+.forecast-track::after { content: ''; display: block; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 55%), transparent); animation: route-shimmer 1.5s linear infinite; }
+.checkpoint-popup { z-index: 2; font-family: var(--font-sans); }
+.checkpoint-popup .mapboxgl-popup-content { padding: 0; background: transparent; box-shadow: none; }
+.checkpoint-popup .mapboxgl-popup-tip { opacity: .8; }
+.checkpoint-detail { @apply w-72 max-w-full p-4; transform-origin: var(--popup-x, 50%) var(--popup-y, 50%); animation: checkpoint-in 200ms var(--ease-out); }
+.mapboxgl-popup-anchor-top, .mapboxgl-popup-anchor-top-left, .mapboxgl-popup-anchor-top-right { --popup-y: -10px; }
+.mapboxgl-popup-anchor-bottom, .mapboxgl-popup-anchor-bottom-left, .mapboxgl-popup-anchor-bottom-right { --popup-y: calc(100% + 10px); }
+.mapboxgl-popup-anchor-left, .mapboxgl-popup-anchor-top-left, .mapboxgl-popup-anchor-bottom-left { --popup-x: 0%; }
+.mapboxgl-popup-anchor-right, .mapboxgl-popup-anchor-top-right, .mapboxgl-popup-anchor-bottom-right { --popup-x: 100%; }
+@keyframes checkpoint-in { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }
+.checkpoint-detail[data-closing=true] { animation: checkpoint-out 140ms var(--ease-out) forwards; }
+@keyframes checkpoint-out { to { opacity: 0; transform: scale(.96); } }
+.checkpoint-detail header { @apply flex items-start justify-between gap-2; }
+.checkpoint-detail h2 { @apply text-title font-extrabold; }
+.checkpoint-detail header p { @apply mt-1 text-small text-ink-secondary font-semibold; }
+.checkpoint-detail button { @apply size-11 shrink-0 -mt-2 -mr-1.5 rounded-field text-title; }
+.weather-grid { @apply grid grid-cols-2 gap-2 mt-3; }
+.weather-grid > div { @apply rounded-field bg-white/70 py-2 px-2.5; }
+.weather-grid dt, .weather-grid .gust { @apply text-label text-ink-secondary font-semibold; }
+.weather-grid dd { @apply mt-0.5 text-lg leading-tight font-extrabold; }
+.level-badge[data-level=severe], .level-badge[data-level=no_travel] { color: white; }
+.checkpoint-reason { @apply mt-3 text-control font-bold; }
+@media (hover: hover) and (pointer: fine) {
+  .route-card[aria-pressed=false]:hover, .route-card[aria-pressed=false][data-hovered=true] { background: rgb(255 255 255 / 9%); }
+  .map-tools button:hover { background: rgb(255 255 255 / 95%); }
+  .trip-chip button:hover { background: rgb(255 255 255 / 16%); }
+  .plan-button:not(:disabled):hover { background: var(--color-action-hover); }
+  .sample-button:hover { text-decoration: underline; }
+}
+@media (max-width: 40rem) {
+  .map-overview { height: 65dvh; }
+  .risk-legend { @apply top-2 right-2 w-auto px-2 py-1.5 text-caption; }
+  .map-tools { top: auto; bottom: 5.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stagger-card, .card-content, .checkpoint-detail, .warning-banner, .spinner,
+  .map-progress::before, .forecast-track::after, .route-skeletons > div::after { animation: none; }
+}

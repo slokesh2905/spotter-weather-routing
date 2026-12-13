@@ -96,7 +96,7 @@ export function TripForm({ onSubmit, busy }: Props) {
         <div className="spacing-options">
           <span className="spacing-pill" style={{ transform: `translateX(${intervals.indexOf(interval) * 100}%)` }} aria-hidden="true" />
           {intervals.map(mi => (
-            <label key={mi} className="spacing-choice">
+            <label key={mi} className="spacing-choice press">
               <input className="sr-only peer" type="radio" name="interval" checked={interval === mi}
                 onChange={() => setInterval(mi)} />
               <span className="peer-checked:text-action-ink peer-checked:font-extrabold">{mi} mi</span>
@@ -105,10 +105,11 @@ export function TripForm({ onSubmit, busy }: Props) {
         </div>
       </fieldset>
       <button className="plan-button press" disabled={busy || !origin.place || !destination.place || !departureValid || !loadValid}>
+        {busy && <span className="spinner mr-2 align-middle" aria-hidden="true" />}
         {busy ? 'Planning…' : 'Plan routes'}
       </button>
       {!destination.place && (
-        <button type="button" className="sample-button" onClick={() => { setOrigin(selected(chicago)); setDestination(selected(denver)) }}>
+        <button type="button" className="sample-button press" onClick={() => { setOrigin(selected(chicago)); setDestination(selected(denver)) }}>
           Use sample trip: Chicago, IL → Denver, CO
         </button>
       )}

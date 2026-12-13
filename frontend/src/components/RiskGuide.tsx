@@ -13,7 +13,7 @@ const headings: [LevelName, string][] = [
 export function RiskGuide() {
   return (
     <details className="risk-guide">
-      <summary>How risk is scored</summary>
+      <summary className="press">How risk is scored</summary>
       <div className="px-3.5 pt-1 pb-3.5 text-label text-white/85">
         <table>
           <thead><tr><th />{headings.map(([level, label]) => (

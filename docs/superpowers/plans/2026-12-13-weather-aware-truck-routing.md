@@ -407,11 +407,11 @@ def test_offsets_monotonic_and_last_equals_duration():
 
 **Interfaces:** Consumes `PlanResponse`, `LEVEL_COLORS`. Produces `MapView` props `{plan?: PlanResponse; selectedId?: string; onSelect(id): void; heatmap?: HeatmapResponse; heatLayer: HeatLayer; hour: number}` and exposes a `mapRef` for Task 12. `RouteCards` props `{plan: PlanResponse; selectedId; onSelect}`.
 
-- [ ] Step 1: Routes as one GeoJSON source, line layer with `line-width`/`line-opacity` driven by `['==', ['get','id'], selectedId]`; checkpoints as one circle layer colored by `match` on `level`; layers added once, selection changes only `setPaintProperty`/filter (no re-adding sources). Fit bounds on new plan. Default selection = recommended route.
-- [ ] Step 2: Click checkpoint → `CheckpointPopup` (mile, ETA, wind/gust/rain/snow, level, reasons). Click route line or card → `onSelect`.
-- [ ] Step 3: `RouteCards`: recommended first with ★ + `recommendation.reason`; stacked bar from `miles_by_level`; distance, `formatDuration`, arrival, avg risk, ⚠ No Travel badge; `source==='detour'` shows small "alternate via detour" tag; `warnings` listed above cards. Renders correctly with 1 route (Review Focus 4).
-- [ ] Step 4: Manual check: Chicago→Denver and a short 10-mi trip; selection toggles without map flicker; 1-route case (e.g. Key West → Miami) renders.
-- [ ] Step 5: `npm run build` passes. Commit `feat(web): map with routes, risk checkpoints and ranked cards`.
+- [x] Step 1: Routes as one GeoJSON source, line layer with `line-width`/`line-opacity` driven by `['==', ['get','id'], selectedId]`; checkpoints as one circle layer colored by `match` on `level`; layers added once, selection changes only `setPaintProperty`/filter (no re-adding sources). Fit bounds on new plan. Default selection = recommended route.
+- [x] Step 2: Click checkpoint → `CheckpointPopup` (mile, ETA, wind/gust/rain/snow, level, reasons). Click route line or card → `onSelect`.
+- [x] Step 3: `RouteCards`: recommended first with ★ + `recommendation.reason`; stacked bar from `miles_by_level`; distance, `formatDuration`, arrival, avg risk, ⚠ No Travel badge; `source==='detour'` shows small "alternate via detour" tag; `warnings` listed above cards. Renders correctly with 1 route (Review Focus 4).
+- [x] Step 4: Manual check: Chicago→Denver and a short 10-mi trip; selection toggles without map flicker; 1-route case (e.g. Key West → Miami) renders.
+- [x] Step 5: `npm run build` passes. Commit `feat(web): map with routes, risk checkpoints and ranked cards`.
 
 ### Task 12: Heatmap layer, slider, play, truck marker
 
