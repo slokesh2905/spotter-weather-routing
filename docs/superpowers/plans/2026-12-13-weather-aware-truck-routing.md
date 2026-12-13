@@ -319,9 +319,9 @@ def test_offsets_monotonic_and_last_equals_duration():
 - `rank(summaries) -> list[RouteSummary]` (stable sort by key).
 - `recommendation_reason(ranked: list[RouteSummary]) -> str` — copy: 1 route → `"Only route available."`; else first differing criterion: `"Fewest No Travel miles: 0.0 vs 25.0 on Route B."`, `"Fewest Severe miles: …"`, `"Fewest High miles: …"`, `"Lowest average risk: 0.42 vs 0.80 on Route B."`, `"Shortest travel time: 14h 05m vs 14h 40m on Route B."`; all equal → `"Routes tie on every criterion; Route A listed first."`
 
-- [ ] Step 1: Failing tests: route with fewer severe but more high beats one with more severe; equal severe/high → lower avg wins; all equal → shorter duration wins; no_travel outranks severe; 0.04 mi difference treated as tie (rounding); unknown-only route has `avg_risk is None` and ranks after a known 3.9 avg; each reason string above asserted exactly; `summarize` miles sum equals input coverage sum.
-- [ ] Step 2: Run → FAIL. Step 3: Implement. Step 4: Run → PASS.
-- [ ] Step 5: Commit `feat(ranking): spec tie-break ordering with explained recommendation`.
+- [x] Step 1: Failing tests: route with fewer severe but more high beats one with more severe; equal severe/high → lower avg wins; all equal → shorter duration wins; no_travel outranks severe; 0.04 mi difference treated as tie (rounding); unknown-only route has `avg_risk is None` and ranks after a known 3.9 avg; each reason string above asserted exactly; `summarize` miles sum equals input coverage sum.
+- [x] Step 2: Run → FAIL. Step 3: Implement. Step 4: Run → PASS.
+- [x] Step 5: Commit `feat(ranking): spec tie-break ordering with explained recommendation`.
 
 ### Task 6: Open-Meteo client (batched, cached) + ETA sampling
 
