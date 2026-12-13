@@ -4,7 +4,7 @@ Pick the safest route for a truck from the weather, the load weight and the trav
 
 Enter an origin, a destination, a departure time and a load weight. The app asks Mapbox for up to three routes, drops a checkpoint every 10, 25 or 50 miles, looks up the forecast for each checkpoint **at the time the truck will actually be there**, classifies the risk, and recommends one route with a one-line reason. A corridor heatmap shows how the weather evolves over the 48 hours after departure, and a slider scrubs through it with no network traffic.
 
-- **Live app:** _added after the first deploy (see [Deployment](#deployment))_
+- **Live app:** https://spotter-weather-routing-lemon.vercel.app (API: https://spotter-api-al5n.onrender.com)
 - **Design spec:** [docs/superpowers/specs/2026-12-13-weather-aware-truck-routing-design.md](docs/superpowers/specs/2026-12-13-weather-aware-truck-routing-design.md)
 - **Implementation plan:** [docs/superpowers/plans/2026-12-13-weather-aware-truck-routing.md](docs/superpowers/plans/2026-12-13-weather-aware-truck-routing.md)
 
