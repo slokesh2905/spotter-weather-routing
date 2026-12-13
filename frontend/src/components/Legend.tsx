@@ -1,4 +1,5 @@
-import type { LevelName } from '../api/types'
+import type { HeatLayer, LevelName } from '../api/types'
+import { LAYER_MAX, LAYER_NAMES, RAMPS } from '../map/heatmap'
 import { LEVEL_COLORS, LEVEL_LABELS } from '../lib/risk'
 
 const shapes: Record<LevelName, string> = {
@@ -13,7 +14,16 @@ export function RiskSymbol({ level }: { level: LevelName }) {
   </svg>
 }
 
-export function Legend() {
+export function Legend({ layer = 'risk' }: { layer?: HeatLayer }) {
+  if (layer !== 'risk') {
+    const max = LAYER_MAX[layer], unit = layer === 'wind' ? 'mph' : 'in/hr'
+    const gradient = RAMPS[layer].map(([value, color]) => color + ' ' + value / max * 100 + '%').join(', ')
+    return <aside className="risk-legend material" aria-label="Map legend">
+      <h2>{LAYER_NAMES[layer]}</h2>
+      <div className="ramp-strip" style={{ background: 'linear-gradient(90deg, ' + gradient + ')' }} />
+      <div className="ramp-labels"><span>0</span><span>{max / 2}</span><span>{max} {unit}</span></div>
+    </aside>
+  }
   return <aside className="risk-legend material" aria-label="Map legend">
     <h2>Risk level</h2>
     {(Object.keys(LEVEL_LABELS) as LevelName[]).map(level => (

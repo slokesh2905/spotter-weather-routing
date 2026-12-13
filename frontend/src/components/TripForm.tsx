@@ -24,9 +24,10 @@ function validDeparture(departure: number, now: number) {
 interface Props {
   onSubmit(req: PlanRequest): void
   busy: boolean
+  active?: boolean
 }
 
-export function TripForm({ onSubmit, busy }: Props) {
+export function TripForm({ onSubmit, busy, active = true }: Props) {
   const [origin, setOrigin] = useState<PlaceInput>({ text: '' })
   const [destination, setDestination] = useState<PlaceInput>({ text: '' })
   const [departure, setDeparture] = useState(() => localMinute(Math.round(Date.now() / minute) * minute + 60 * minute))
@@ -36,9 +37,12 @@ export function TripForm({ onSubmit, busy }: Props) {
   const [departureTouched, setDepartureTouched] = useState(false)
   const [now, setNow] = useState(Date.now)
   useEffect(() => {
+    if (!active) return
+    // Resume validation against the current clock when the trip editor reopens.
+    const refresh = window.setTimeout(() => setNow(Date.now()), 0)
     const timer = window.setInterval(() => setNow(Date.now()), minute)
-    return () => window.clearInterval(timer)
-  }, [])
+    return () => { window.clearTimeout(refresh); window.clearInterval(timer) }
+  }, [active])
   const timestamp = new Date(departure).getTime()
   const departureValid = validDeparture(timestamp, now)
   const pounds = Number(load.replaceAll(',', ''))

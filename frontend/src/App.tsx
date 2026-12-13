@@ -1,7 +1,7 @@
 ﻿import { useEffect, useState } from 'react'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { ApiError, pingHealth, postHeatmap, postPlan } from './api/client'
-import type { PlanRequest } from './api/types'
+import type { HeatLayer, PlanRequest } from './api/types'
 import { formatEta } from './lib/risk'
 import { TripForm } from './components/TripForm'
 import { RiskGuide } from './components/RiskGuide'
@@ -30,6 +30,7 @@ export default function App() {
   const [editing, setEditing] = useState(false)
   const [previousResults, setPreviousResults] = useState(false)
   const [slow, setSlow] = useState(false)
+  const [heatLayer, setHeatLayer] = useState<HeatLayer>('risk')
 
   useEffect(() => {
     if (!plan.isPending || previousResults || health.isSuccess) return
@@ -43,6 +44,7 @@ export default function App() {
     setEditing(false)
     setSelected(undefined)
     setHovered(undefined)
+    setHeatLayer('risk')
     const { origin, destination, departure, load_lb } = request
     plan.mutate(request)
     heatmap.mutate({ origin, destination, departure, load_lb })
@@ -66,7 +68,7 @@ export default function App() {
           <span>{trip.origin.label.split(',')[0]} → {trip.destination.label.split(',')[0]} · {formatEta(trip.departure)} · {trip.load_lb.toLocaleString('en-US')} lb · every {trip.interval_mi} mi</span>
           <button className="press" aria-expanded={editing} onClick={() => setEditing(!editing)}>{editing ? 'Close' : 'Edit'}</button>
         </div>}
-        <div hidden={Boolean(showChip && !editing)}><TripForm onSubmit={submit} busy={plan.isPending} /></div>
+        <div hidden={Boolean(showChip && !editing)}><TripForm onSubmit={submit} busy={plan.isPending} active={!showChip || editing} /></div>
         {!plan.isIdle && <div className="result-panel">
           {slow && plan.isPending && !health.isSuccess && <div className="status-card waking-card" role="status">
             <span className="spinner" /><p>Waking up the server — the first request can take up to a minute.</p>
@@ -86,7 +88,7 @@ export default function App() {
         <RiskGuide />
       </section>
       <MapView plan={plan.data} selectedId={selectedId} onSelect={setSelected} hoveredId={hovered} onHover={setHovered}
-        trip={trip} loading={plan.isPending} error={plan.isError} heatmap={heatmap.data} heatLayer="risk" hour={0}
+        trip={trip} loading={plan.isPending} error={plan.isError} heatmap={heatmap.data} heatLayer={heatLayer} onLayer={setHeatLayer}
         forecastPending={plan.isSuccess && heatmap.isPending} />
     </main>
   )

@@ -415,20 +415,29 @@ def test_offsets_monotonic_and_last_equals_duration():
 
 ### Task 12: Heatmap layer, slider, play, truck marker
 
-**Files:** Create `src/map/heatmap.ts`, `src/map/truck.ts`, tests `src/map/heatmap.test.ts`, `src/map/truck.test.ts`, `src/components/HeatmapControls.tsx`; Modify `MapView.tsx`, `App.tsx`.
+**Files:** Create heatmap and truck helpers and their Vitest tests under `src/map/`, plus `src/components/HeatmapControls.tsx`. Wire the controls into the map, legend, and app. Use Motion for the release spring. Match prototype screens 6, 9, and 10.
 
-**Interfaces — Produces:**
-- `toHeatmapGeoJSON(h: HeatmapResponse): FeatureCollection<Point>` — one feature per point, props `risk_0..risk_48`, `wind_*`, `rain_*`, `snow_*` (nulls → 0 weight but property kept as `-1` so it can be filtered).
-- `LAYER_MAX: Record<HeatLayer, number>` = `{risk: 4, wind: 60, rain: 1, snow: 3}`
-- `weightExpression(layer: HeatLayer, hour: number): Expression` = `['max', 0, ['/', ['get', `${layer}_${hour}`], LAYER_MAX[layer]]]`
-- `positionAtOffset(coords: LonLat[], timeline: number[], offsetS: number): {pos: LonLat; arrived: boolean}` — interpolate between timeline vertices; before 0 → first; after last → last + `arrived: true`.
-- `HeatmapControls` props `{hours: string[]; hour; onHour(h); layer; onLayer(l); loading: boolean}`; play toggles an interval stepping +1 h every 400 ms, wraps at 48.
+**Interfaces**
+- `toHeatmapGeoJSON(h: HeatmapResponse): FeatureCollection<Point>` flattens the 49 frames of each layer into numeric properties. Keep missing values as -1.
+- `LAYER_MAX: Record<HeatLayer, number>` = `{risk: 4, wind: 60, rain: 1, snow: 3}`. For a continuous hour in [0, 48], `weightExpression(layer, hour)` blends readings at floor and ceil with weights (1-f) and f, divides by the layer maximum, and clamps the result to at least zero. Whole hours read one frame.
+- `positionAtOffset(coords: LonLat[], timeline: number[], offsetS: number): {pos: LonLat; arrived: boolean}` interpolates by elapsed time. Before departure use the first vertex. At and after arrival keep the marker at the last vertex with an “Arrived <time>” label.
+- Hour lives in a ref. A requestAnimationFrame loop updates Mapbox paint, the truck Marker, and slider position directly. Only the text readout re-renders while scrubbing. Route offset (seconds) is hour × 3600 minus the time from hours[0] to departure.
+- Capture the pointer, preserve its grab offset, and rubber-band the thumb at both ends. Release to the nearest whole hour with a critically damped Motion spring (bounce 0) seeded with the release velocity. Keyboard arrows step one hour, Shift+arrows six hours, and Space toggles play without a seek animation. Expose slider role and aria-valuetext.
+- Play advances one forecast hour per 0.5 s, stops at 48, and restarts from zero on replay. Under reduced motion, skip the spring and play in discrete hourly steps. Reduced transparency uses solid surfaces.
+- Switch Risk/Wind/Rain/Snow with a 200 ms crossfade between the prototype ramps, synchronized unit legends, and zoom-dependent radius. Upload one source per response and keep the layers beneath routes.
 
-- [ ] Step 1: Failing Vitest: `toHeatmapGeoJSON` of 2 points → 2 features with `risk_48` defined; `weightExpression('wind', 7)` deep-equals the expression above; `positionAtOffset` midpoint, before-start, after-end (`arrived: true`).
-- [ ] Step 2: `npx vitest run` → FAIL. Step 3: Implement helpers → PASS.
-- [ ] Step 4: Wire into `MapView`: heatmap source set once per response; heatmap layer inserted below route layers; `hour`/`layer` changes call `map.setPaintProperty('heat','heatmap-weight', weightExpression(...))` and color ramp per layer in a `useEffect` — hour state lives in `App`, `MapView` is `memo` so slider moves don't re-render cards. `heatmap-radius` interpolated by zoom (e.g. z4→20, z8→60). Truck marker = `react-map-gl` `<Marker>` from `positionAtOffset(selected.geometry.coordinates, selected.timeline, hour*3600 − (departure − hours[0]) seconds)` (hour 0 is departure floored to the hour, so the truck sits at the origin until the real departure minute).
-- [ ] Step 5: Manual perf check: Chrome DevTools Performance while dragging slider & playing → no network requests, frames ≥ 55 fps on a mid laptop; React Profiler shows only controls + marker re-render.
-- [ ] Step 6: `npm run build` passes. Commit `feat(web): 48h corridor heatmap with slider, play and truck marker`.
+- [x] Step 1: Write failing Vitest cases for two points through frame 48, fractional weights at 6.0 and 6.25, and truck interpolation before, during, and after the trip.
+- [x] Step 2: Run `npx vitest run` and observe failure. Implement the helpers and rerun to pass.
+- [x] Step 3: Implement the map, marker, slider, legends, motion preferences, and play behavior above.
+- [x] Step 4: Profile a continuous scrub and play in Chromium. Record measured fps (target ≥55 on a midrange laptop), verify zero network requests, and use React Profiler to confirm only the readout renders during scrubbing.
+- [x] Step 5: Run the full test suites and `npm run build`. Commit `feat(web): 48h corridor heatmap with slider, play and truck marker`.
+
+**Performance verification.** Chromium at 1440 × 900 rendered the real Mapbox GL layers with local fixtures for the basemap, three Chicago–Denver routes, and 300 corridor points × 49 hours. After the source loaded, a captured mouse drag traversed the slider and returned over four seconds. FPS counts Mapbox render events divided by elapsed time. React Profiler measured commits during the same interval.
+
+| Renderer | Scrub FPS | Play FPS | Components rendered during scrub | Network requests during scrub / play |
+| --- | ---: | ---: | --- | ---: |
+| Intel UHD Graphics, Direct3D 11 | 142.3 (570 frames / 4.007 s) | 144.3 | ForecastReadout only, 563 commits | 0 / 0 |
+| SwiftShader, software WebGL | 39.1 (157 frames / 4.017 s) | 36.8 | ForecastReadout only, 156 commits | 0 / 0 |
 
 ### Task 13: Deploy, README, release check
 

@@ -1,11 +1,15 @@
-import { forwardRef, useCallback, useEffect, useMemo, useState } from 'react'
+import { forwardRef, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import Map, { Marker, type MapMouseEvent, type MapRef } from 'react-map-gl'
-import type { Map as MapboxMap } from 'mapbox-gl'
+import type { Map as MapboxMap, Marker as MapboxMarker } from 'mapbox-gl'
 import 'mapbox-gl/dist/mapbox-gl.css'
 import type { Checkpoint, HeatLayer, HeatmapResponse, Place, PlanResponse } from '../api/types'
 import { checkpointLayer, fineHover, fitTrip, installRouteLayers, routeColor, routeLayer, selectedLayer, setRouteData, styleRoutes } from '../map/routeLayers'
 import { CheckpointPopup } from './CheckpointPopup'
 import { Legend } from './Legend'
+import { HeatmapControls } from './HeatmapControls'
+import { TruckMarker } from './TruckMarker'
+import { ForecastLayers } from '../map/forecastLayers'
+import { positionAtOffset } from '../map/truck'
 
 interface Props {
   plan?: PlanResponse
@@ -13,10 +17,10 @@ interface Props {
   onSelect(id: string): void
   heatmap?: HeatmapResponse
   heatLayer: HeatLayer
-  hour: number
+  onLayer(layer: HeatLayer): void
   hoveredId?: string
   onHover?(id?: string): void
-  trip?: { origin: Place; destination: Place }
+  trip?: { origin: Place; destination: Place; departure: string }
   loading?: boolean
   error?: boolean
   forecastPending?: boolean
@@ -27,12 +31,38 @@ const interactiveLayers = [routeLayer, selectedLayer, checkpointLayer]
 const initialView = { longitude: -96, latitude: 38, zoom: 3 }
 
 export const MapView = forwardRef<MapRef, Props>(function MapView({
-  plan, selectedId, hoveredId, onSelect, onHover, loading, error, forecastPending, trip,
+  plan, selectedId, hoveredId, onSelect, onHover, loading, error, forecastPending, trip, heatmap, heatLayer, onLayer,
 }, ref) {
   const [map, setMap] = useState<MapboxMap>()
   const [mapError, setMapError] = useState(false)
   const [open, setOpen] = useState<{ plan: PlanResponse; routeId: string; routeName: string; point: Checkpoint }>()
   const selected = selectedId ?? plan?.recommendation.route_id
+  const route = plan?.routes.find(r => r.id === selected)
+  const forecast = error ? undefined : heatmap
+  const start = Date.parse(forecast?.hours[0] ?? '')
+  const departure = Date.parse(trip?.departure ?? '')
+  const hour = useRef(0)
+  const heat = useRef<ForecastLayers>()
+  const truck = useRef<MapboxMarker>(null)
+  const arrivalTag = useRef<HTMLSpanElement>(null)
+  const moveTruck = useCallback((h: number) => {
+    if (!route || !truck.current || !Number.isFinite(start)) return
+    const { pos, arrived } = positionAtOffset(route.geometry.coordinates, route.timeline, h * 3600 - (departure - start) / 1000)
+    const current = truck.current.getLngLat()
+    if (current.lng !== pos[0] || current.lat !== pos[1]) truck.current.setLngLat(pos)
+    if (arrivalTag.current) arrivalTag.current.hidden = !arrived
+  }, [route, departure, start])
+  const renderHour = useCallback((h: number) => {
+    heat.current?.paint(h)
+    moveTruck(h)
+  }, [moveTruck])
+  useLayoutEffect(() => {
+    if (!forecast) hour.current = 0
+    heat.current?.setData(forecast)
+    if (forecast) heat.current?.paint(hour.current)
+  }, [map, forecast])
+  useLayoutEffect(() => { heat.current?.select(heatLayer, hour.current) }, [map, heatLayer])
+  useLayoutEffect(() => { moveTruck(hour.current) }, [map, moveTruck])
   const labels = useMemo(() => (plan?.routes ?? []).flatMap(route => {
     const labelTime = route.duration_s * (route.id === 'a' ? 0.58 : route.id === 'b' ? 0.42 : 0.5)
     const i = route.timeline.findIndex(t => t >= labelTime)
@@ -81,7 +111,12 @@ export const MapView = forwardRef<MapRef, Props>(function MapView({
     {token && <Map ref={ref} initialViewState={initialView} mapboxAccessToken={token}
       mapStyle="mapbox://styles/mapbox/light-v11" projection={{ name: 'mercator' }}
       interactiveLayerIds={interactiveLayers} cursor={hoveredId ? 'pointer' : 'grab'}
-      onLoad={e => { installRouteLayers(e.target); setMap(e.target); setMapError(false) }}
+      onLoad={e => {
+        installRouteLayers(e.target)
+        heat.current = new ForecastLayers(e.target)
+        setMap(e.target)
+        setMapError(false)
+      }}
       onError={() => { if (!map) setMapError(true) }}
       onClick={click} onMouseMove={e => {
         if (matchMedia(fineHover).matches) onHover?.(hit(e)?.properties?.id)
@@ -94,10 +129,11 @@ export const MapView = forwardRef<MapRef, Props>(function MapView({
         <Marker key={i} longitude={place.lon} latitude={place.lat} anchor="center" style={{ pointerEvents: 'none' }}>
           <span className={'endpoint endpoint-' + i}><b>{place.label.split(',')[0]}</b></span>
         </Marker>)}
+      {route && <TruckMarker route={route} marker={truck} tag={arrivalTag} />}
       {open && <CheckpointPopup key={open.routeId + '-' + open.point.mile} point={open.point}
         routeName={open.routeName} onClose={closePopup} />}
     </Map>}
-    {!error && <Legend />}
+    {!error && <Legend layer={heatLayer} />}
     {map && !error && <div className="map-tools">
       <button className="material-sm press" aria-label="Zoom in" onClick={() => map.zoomIn()}>+</button>
       <button className="material-sm press" aria-label="Zoom out" onClick={() => map.zoomOut()}>−</button>
@@ -112,6 +148,8 @@ export const MapView = forwardRef<MapRef, Props>(function MapView({
     {plan && (!token || mapError) && <div className="overview-hint material" role="alert">
       {token ? 'The route map could not be loaded.' : 'Set VITE_MAPBOX_TOKEN to display the route map.'}
     </div>}
+    {route && trip && forecast && Number.isFinite(start) && <HeatmapControls hours={forecast.hours} start={start}
+      route={route} destination={trip.destination.label.split(',')[0]} hour={hour} onFrame={renderHour} layer={heatLayer} onLayer={onLayer} />}
     {loading && <div className="map-progress" role="progressbar" aria-label="Planning routes" />}
     {!error && (loading || forecastPending) && <div className="forecast-placeholder material" role="status">
       <div className="forecast-row">

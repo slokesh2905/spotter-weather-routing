@@ -1,0 +1,49 @@
+.forecast-controls { @apply absolute bottom-4 inset-x-4 px-6 pt-3.5 pb-2 text-ink; }
+.forecast-toolbar, .forecast-readout { @apply flex items-center flex-wrap gap-x-4 gap-y-2; }
+.forecast-readout { @apply flex-1 justify-between; }
+.forecast-readout strong { @apply text-title font-extrabold whitespace-nowrap; }
+.forecast-readout > span { @apply text-small text-ink-secondary font-bold; }
+.forecast-button { @apply inline-flex h-11 items-center justify-center gap-2 px-3.5 bg-white/90 rounded-panel shadow-sm font-semibold cursor-pointer; }
+.play-button { @apply size-11 p-0; }
+.pause-icon, .play-button[aria-pressed=true] .play-icon { display: none; }
+.play-button[aria-pressed=true] .pause-icon { display: inline; }
+.layer-picker { position: relative; }
+.layer-picker summary::-webkit-details-marker { display: none; }
+.layer-options { @apply absolute z-10 bottom-full mb-2 left-0 w-38 rounded-panel bg-white shadow-opaque p-1; }
+.layer-options button { @apply flex w-full items-center justify-between h-11 px-3 rounded-option text-body font-semibold; }
+.layer-options button[aria-pressed=true] { @apply bg-teal-100 font-bold; }
+.forecast-slider { @apply relative h-15 mt-1 select-none cursor-pointer; touch-action: none; }
+.forecast-rail, .forecast-fill { @apply absolute left-0 right-0 h-1 rounded-full; top: 19px; }
+.forecast-rail { @apply bg-ink/22; }
+.forecast-fill { @apply bg-ocean; transform-origin: left; transform: scaleX(0); }
+.forecast-tick { @apply absolute w-px h-[5px] bg-ink/30; top: 28px; }
+.forecast-tick[data-major=true] { @apply h-2.5 bg-ink/55; }
+.forecast-tick span { @apply absolute text-caption font-bold text-ink-secondary whitespace-nowrap; top: 13px; transform: translateX(-50%); }
+.forecast-tick[style="left: 0%;"] span { transform: none; }
+.forecast-tick[style="left: 100%;"] span { transform: translateX(-100%); }
+.forecast-thumb { @apply absolute left-0 size-11 -ml-[22px] grid place-items-center cursor-grab; top: -1px; will-change: transform; }
+.forecast-thumb > span { @apply size-7 rounded-full bg-white; box-shadow: 0 0 0 2px var(--color-ocean), 0 2px 6px rgb(11 37 48 / 35%); }
+.forecast-slider[data-dragging=true] .forecast-thumb { cursor: grabbing; }
+.forecast-slider:focus-visible { outline: none; }
+.forecast-slider:focus-visible .forecast-thumb > span { outline: 3px solid #0369A1; outline-offset: 3px; }
+.forecast-truck { @apply relative size-[38px] rounded-full bg-navy text-white border-[3px] border-white grid place-items-center; box-shadow: 0 2px 10px rgb(11 37 48 / 45%); }
+.arrival-tag { @apply absolute left-full ml-2 top-0.5 whitespace-nowrap px-2.5 py-1 text-small font-bold; }
+.ramp-strip { @apply h-2.5 rounded-full shadow-sm; }
+.risk-legend .ramp-labels { @apply justify-between mt-1 text-caption; }
+@media (hover:hover) and (pointer:fine) {
+  .forecast-button:hover { background: white; }
+  .layer-options button:hover { @apply bg-teal-50; }
+}
+@media (max-width: 70rem) {
+  .forecast-tick[data-halfday=false] span { display: none; }
+}
+@media (max-width: 40rem) {
+  .forecast-controls { @apply inset-x-2 px-4 bottom-2; }
+  .forecast-readout { @apply basis-full order-first; }
+  .forecast-readout strong { @apply text-base; }
+  .forecast-tick[data-day=false] span { display: none; }
+  .map-tools { bottom: 11rem; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .forecast-button, .weather-grid > div { background-color: white; }
+}

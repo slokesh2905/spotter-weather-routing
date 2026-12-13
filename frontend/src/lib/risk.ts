@@ -23,3 +23,8 @@ const localEta = new Intl.DateTimeFormat(undefined, {
 export function formatEta(iso: string): string {
   return localEta.format(new Date(iso))
 }
+
+export function formatElapsed(start: number, minutes: number): string {
+  const offset = '+' + Math.floor(minutes / 60) + 'h ' + String(minutes % 60).padStart(2, '0') + 'm'
+  return offset + ' · ' + localEta.format(start + minutes * 60000)
+}
