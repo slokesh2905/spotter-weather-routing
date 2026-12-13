@@ -285,11 +285,11 @@ def test_level_name_unknown(): assert level_name(None) == "unknown"
 - `similarity(a: list[LonLat], b: list[LonLat], tol_km: float = 2.0, samples: int = 50) -> float` — fraction of ~50 evenly spaced vertices of `a` within `tol_km` of any vertex of `b` (b densified to ≤1 km spacing).
 - `simplify(coords: list[LonLat], times: list[float], tol_m: float = 100) -> tuple[list[LonLat], list[float]]` — Douglas-Peucker on coords, keeps aligned times.
 
-- [ ] Step 1: Failing tests: `haversine_mi((-87.63,41.88),(-104.99,39.74))` ≈ 920 ± 5; `build_polyline` with one 65-mi segment (104,607 m) and 3000 s car time → `cum_s[-1] == pytest.approx(3600)`; a 30-mi segment at 1500 s stays 1500; `point_at_mile` midpoint of a 2-vertex line returns the midpoint and half the time; `point_at_mile(pl, 999)` returns last vertex; `similarity(line, line) == 1.0`, `similarity(line, line_shifted_50km) == 0.0`; `simplify` of collinear 100 points returns 2 points with first/last times.
-- [ ] Step 2: Run → FAIL.
-- [ ] Step 3: Implement.
-- [ ] Step 4: Run → PASS.
-- [ ] Step 5: Commit `feat(geo): polyline, interpolation, similarity, simplify`.
+- [x] Step 1: Failing tests: `haversine_mi((-87.63,41.88),(-104.99,39.74))` ≈ 920 ± 5; `build_polyline` with one 65-mi segment (104,607.36 m) and 3000 s car time → `cum_s[-1] == pytest.approx(3600)`; a 30-mi segment at 1800 s stays 1800; `point_at_mile` midpoint of a 2-vertex line returns the midpoint and half the time; `point_at_mile(pl, 999)` returns last vertex; `similarity(line, line) == 1.0`, `similarity(line, line_shifted_50km) == 0.0`; `simplify` of collinear 100 points returns 2 points with first/last times.
+- [x] Step 2: Run → FAIL.
+- [x] Step 3: Implement.
+- [x] Step 4: Run → PASS.
+- [x] Step 5: Commit `feat(geo): polyline, interpolation, similarity, simplify`.
 
 ### Task 4: Checkpoint placement
 
