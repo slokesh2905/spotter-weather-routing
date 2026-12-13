@@ -297,7 +297,7 @@ def test_level_name_unknown(): assert level_name(None) == "unknown"
 
 **Interfaces:** Consumes `Polyline`, `point_at_mile`. Produces `@dataclass CheckpointPos: mile: float; lonlat: LonLat; offset_s: float; coverage_mi: float` and `place_checkpoints(pl: Polyline, interval_mi: int) -> list[CheckpointPos]` (miles 0, i, 2i, … < L, then L; coverage by midpoint rule from Part 1).
 
-- [ ] Step 1: Failing tests (straight synthetic polylines along the equator):
+- [x] Step 1: Failing tests (straight synthetic polylines along the equator):
 ```python
 def test_even_100mi_25(): cps = place_checkpoints(line(100), 25)
     # miles [0,25,50,75,100], coverage [12.5,25,25,25,12.5]
@@ -305,8 +305,8 @@ def test_uneven_110mi_25():  # miles [...,100,110], coverage [12.5,25,25,25,17.5
 def test_short_trip_8mi_25():  # miles [0,8], coverage [4,4]      (Review Focus 1)
 def test_offsets_monotonic_and_last_equals_duration():
 ```
-- [ ] Step 2: Run → FAIL. Step 3: Implement. Step 4: Run → PASS.
-- [ ] Step 5: Commit `feat(geo): checkpoint placement with midpoint coverage`.
+- [x] Step 2: Run → FAIL. Step 3: Implement. Step 4: Run → PASS.
+- [x] Step 5: Commit `feat(geo): checkpoint placement with midpoint coverage`.
 
 ### Task 5: Route summary, ranking, recommendation reason
 
