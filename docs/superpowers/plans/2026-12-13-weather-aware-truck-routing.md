@@ -244,7 +244,7 @@ def test_health(client):
 - `assess(wind_mph: float, rain_in: float, snow_in: float, load_lb: int) -> Assessment` — level = max of the three; reasons = one string per component whose level equals the max, only when max > LOW.
 - Reason copy (exact): wind with load bump `"Wind 47 mph + 38,000 lb → No Travel"`; wind alone `"Wind 56 mph → No Travel"`; `"Rain 0.30 in/hr → High"`; `"Snow 1.20 in/hr → High"` (wind rounded to int, precip 2 dp, load thousands separator).
 
-- [ ] Step 1: Write parametrized failing tests:
+- [x] Step 1: Write parametrized failing tests:
 ```python
 @pytest.mark.parametrize("w,lvl", [(24.9,L.LOW),(25,L.MODERATE),(34.9,L.MODERATE),(35,L.HIGH),
     (44.9,L.HIGH),(45,L.SEVERE),(54.9,L.SEVERE),(55,L.NO_TRAVEL)])
@@ -267,10 +267,10 @@ def test_assess_max_component():
 def test_assess_all_low(): assert assess(5,0,0,0) == Assessment(L.LOW, [])
 def test_level_name_unknown(): assert level_name(None) == "unknown"
 ```
-- [ ] Step 2: Run `python -m pytest tests/test_risk.py -v` → FAIL (import error).
-- [ ] Step 3: Implement as threshold lists (`[(25,MOD),(35,HIGH),…]`) scanned in order; rain/snow top band uses strict `>`.
-- [ ] Step 4: Re-run → PASS.
-- [ ] Step 5: Commit `feat(risk): classify wind/rain/snow with load rules`.
+- [x] Step 2: Run `python -m pytest tests/test_risk.py -v` → FAIL (import error).
+- [x] Step 3: Implement as threshold lists (`[(25,MOD),(35,HIGH),…]`) scanned in order; rain/snow top band uses strict `>`.
+- [x] Step 4: Re-run → PASS.
+- [x] Step 5: Commit `feat(risk): classify wind/rain/snow with load rules`.
 
 ### Task 3: Geometry utilities
 
