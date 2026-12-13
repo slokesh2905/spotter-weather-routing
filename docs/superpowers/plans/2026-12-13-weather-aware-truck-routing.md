@@ -334,9 +334,9 @@ def test_offsets_monotonic_and_last_equals_duration():
 - `@dataclass WeatherSample: wind_mph: float; gust_mph: float|None; rain_in: float; snow_in: float`
 - `sample_at(series: HourlySeries, t: datetime) -> WeatherSample | None` — wind/gust at nearest hour; rain/snow at `ceil(t)` hour; `None` if outside range or values null.
 
-- [ ] Step 1: Failing tests with `responses`: request query contains `wind_speed_unit=mph` and `precipitation_unit=inch`; two points → one HTTP call, list response parsed into two series; second identical call → zero HTTP calls (cache; use `@override_settings` locmem + `cache.clear()` fixture); 500 response → `{}`; 150 points → 2 HTTP calls; `sample_at` with hours 10:00/11:00: t=10:20 → wind from 10:00, rain from 11:00; t=10:40 → wind from 11:00; t beyond range → `None`.
-- [ ] Step 2: Run → FAIL. Step 3: Implement. Step 4: Run → PASS.
-- [ ] Step 5: Commit `feat(weather): batched cached open-meteo client and ETA sampling`.
+- [x] Step 1: Failing tests with `responses`: request query contains `wind_speed_unit=mph` and `precipitation_unit=inch`; two points → one HTTP call, list response parsed into two series; second identical call → zero HTTP calls (cache; use `@override_settings` locmem + `cache.clear()` fixture); 500 response → `{}`; 150 points → 2 HTTP calls; `sample_at` with hours 10:00/11:00: t=10:20 → wind from 10:00, rain from 11:00; t=10:40 → wind from 11:00; t beyond range → `None`.
+- [x] Step 2: Run → FAIL. Step 3: Implement. Step 4: Run → PASS.
+- [x] Step 5: Commit `feat(weather): batched cached open-meteo client and ETA sampling`.
 
 ### Task 7: Mapbox directions + 3 route options
 
