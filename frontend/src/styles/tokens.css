@@ -1,0 +1,77 @@
+/* Tailwind v4 theme, extracted from the Weather-Aware Truck Routing prototype. */
+@theme static {
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --color-navy: #0B2530;
+  --color-ink: #0B2530;
+  --color-ink-secondary: #2A4552;
+  --color-action: #5EEAD4;
+  --color-action-hover: #99F6E4;
+  --color-action-ink: #06222B;
+  --color-ocean: #0E7490;
+  --color-menu: #12394A;
+  --color-invalid: #FCA5A5;
+  --color-field: rgb(255 255 255 / 7%);
+  --color-field-border: rgb(255 255 255 / 22%);
+  --color-material: rgb(255 255 255 / 72%);
+  --color-risk-low: #22C55E;
+  --color-risk-moderate: #EAB308;
+  --color-risk-high: #F97316;
+  --color-risk-severe: #DC2626;
+  --color-risk-no-travel: #7E22CE;
+  --color-risk-unknown: #9CA3AF;
+
+  --text-caption: 0.6875rem;
+  --text-caption--letter-spacing: 0.01em;
+  --text-caption--line-height: 1.4;
+  --text-label: 0.75rem;
+  --text-label--letter-spacing: 0.01em;
+  --text-label--line-height: 1.4;
+  --text-small: 0.8125rem;
+  --text-small--letter-spacing: 0.01em;
+  --text-small--line-height: 1.4;
+  --text-control: 0.875rem;
+  --text-control--letter-spacing: 0em;
+  --text-body: 0.9375rem;
+  --text-body--letter-spacing: 0em;
+  --text-body--line-height: 1.5;
+  --text-base: 1rem;
+  --text-base--letter-spacing: 0em;
+  --text-title: 1.25rem;
+  --text-title--letter-spacing: -0.02em;
+  --text-title--line-height: 1.1;
+  --tracking-section: 0.08em;
+
+  /* Half and whole steps cover the prototype's 2, 4, 6, 8 ... 24px spacing. */
+  --spacing: 0.25rem;
+  --spacing-sidebar: 23.75rem;
+  --spacing-sidebar-tablet: 20rem;
+  --radius-option: 0.5rem;
+  --radius-field: 0.625rem;
+  --radius-panel: 0.75rem;
+  --radius-card: 0.875rem;
+  --radius-material: 1rem;
+  --radius-drawer: 1.25rem;
+  --shadow-focus: 0 0 0 3px rgb(94 234 212 / 28%);
+  --shadow-menu: 0 14px 34px rgb(0 0 0 / 45%);
+  --shadow-material: inset 0 1px 0 rgb(255 255 255 / 50%), 0 1px 2px rgb(11 37 48 / 8%), 0 12px 36px rgb(11 37 48 / 18%);
+  --shadow-material-sm: inset 0 1px 0 rgb(255 255 255 / 50%), 0 1px 2px rgb(11 37 48 / 10%), 0 4px 14px rgb(11 37 48 / 14%);
+  --shadow-opaque: 0 1px 2px rgb(11 37 48 / 12%), 0 10px 28px rgb(11 37 48 / 22%);
+  --blur-material: 20px;
+  --blur-material-sm: 12px;
+  --backdrop-saturate-material: 180%;
+  --ease-out: cubic-bezier(0.23,1,0.32,1);
+  --ease-in-out: cubic-bezier(0.77,0,0.175,1);
+  --ease-drawer: cubic-bezier(0.32,0.72,0,1);
+}
+
+@utility material {
+  @apply bg-material text-ink rounded-material shadow-material;
+  backdrop-filter: blur(var(--blur-material)) saturate(var(--backdrop-saturate-material));
+  @media (prefers-reduced-transparency: reduce) { background: white; backdrop-filter: none; }
+}
+
+@utility material-sm {
+  @apply bg-material text-ink rounded-panel shadow-material-sm;
+  backdrop-filter: blur(var(--blur-material-sm)) saturate(var(--backdrop-saturate-material));
+  @media (prefers-reduced-transparency: reduce) { background: white; backdrop-filter: none; }
+}

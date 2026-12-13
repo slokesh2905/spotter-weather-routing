@@ -1,0 +1,52 @@
+﻿@import "tailwindcss";
+@import "./styles/tokens.css";
+
+body { @apply m-0 bg-navy font-sans text-white antialiased tabular-nums; }
+button, summary { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--color-action); outline-offset: 2px; }
+
+.workspace { @apply grid min-h-dvh; grid-template-columns: var(--spacing-sidebar) 1fr; }
+.sidebar { @apply relative z-10 bg-navy overflow-y-auto; height: 100dvh; }
+.app-logo { @apply grid size-9 shrink-0 place-items-center rounded-field bg-linear-to-br from-action to-ocean text-action-ink; }
+.map-overview { position: relative; background: #DDE6EA url('./assets/us-overview.svg') center / contain no-repeat; }
+.overview-hint { @apply absolute w-80 max-w-[90%] px-6 py-5 text-center text-body font-semibold; left: 50%; top: 46%; transform: translate(-50%, -50%); }
+.trip-field { @apply relative min-h-22; }
+.field-label { @apply block text-label font-semibold text-white/80 mb-1; }
+.field-control, .place-control {
+  @apply w-full h-11 rounded-field border border-field-border bg-field text-body text-white;
+  transition: border-color 120ms var(--ease-out), background-color 120ms var(--ease-out);
+}
+.field-control { @apply px-3 text-base; color-scheme: dark; }
+.field-control:focus, .place-control:focus-within { @apply outline-none border-action bg-white/10 shadow-focus; }
+.field-control[aria-invalid=true], .place-control[data-invalid=true] { @apply border-invalid; }
+.field-message { @apply mt-0.5 min-h-5 text-label text-invalid font-semibold; }
+.unit { @apply absolute inset-y-0 right-3.5 flex items-center text-small text-white/70 pointer-events-none; }
+.press { transition: transform 120ms var(--ease-out), background-color 120ms var(--ease-out); }
+.press:not(:disabled):active { transform: scale(0.97); }
+.swap-button { @apply absolute right-5 top-18 z-10 size-11 grid place-items-center rounded-full border border-white/30 bg-menu; }
+.spacing-options { @apply relative grid grid-cols-3 bg-white/8 rounded-panel h-11.5 p-[3px]; }
+.spacing-pill { @apply absolute inset-y-[3px] left-[3px] bg-action rounded-[9px] shadow-sm; width: calc((100% - 6px) / 3); transition: transform 200ms var(--ease-in-out); }
+.spacing-choice { @apply relative grid place-items-center rounded-option cursor-pointer text-base text-white; }
+.spacing-choice:has(:focus-visible) { outline: 2px solid var(--color-action); outline-offset: 2px; }
+.plan-button { @apply h-12 w-full rounded-panel bg-action text-action-ink font-extrabold hover:bg-action-hover disabled:bg-white/12 disabled:text-white/60 disabled:font-normal disabled:cursor-not-allowed; }
+.sample-button { @apply block min-h-11 mx-auto mt-2.5 px-2 text-base text-white hover:underline; }
+.risk-guide { @apply mx-5 mt-8 mb-6 rounded-panel bg-white/5; }
+.risk-guide summary { @apply flex items-center justify-between min-h-11 px-3.5 text-control font-bold; list-style: none; }
+.risk-guide summary::-webkit-details-marker { display: none; }
+.risk-guide summary::after { content: ''; width: 8px; height: 8px; border: solid currentColor; border-width: 2px 2px 0 0; transform: rotate(45deg); }
+.risk-guide[open] summary::after { transform: rotate(135deg); }
+.risk-guide table { @apply w-full mb-3 text-caption text-center table-fixed; }
+.risk-guide th, .risk-guide td { @apply py-1.5 px-0.5; overflow-wrap: anywhere; }
+.risk-guide th:first-child { @apply w-[22%] text-left; }
+.risk-guide thead th:not(:first-child) { border-top: 3px solid; }
+.risk-guide td { @apply bg-white/5; }
+@media (max-width: 70rem) { .workspace { grid-template-columns: var(--spacing-sidebar-tablet) 1fr; } }
+@media (max-width: 40rem) {
+  .workspace { @apply flex flex-col; }
+  .sidebar { @apply h-auto; }
+  .map-overview { @apply min-h-64; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+  .press:not(:disabled):active { transform: none; }
+}

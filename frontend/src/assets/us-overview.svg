@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 900" font-family="system-ui, sans-serif">
+  <rect x="0" y="0" width="1060" height="900" fill="#DDE6EA" />
+  <path d="M36.9 195.0L63.9 181.6L535.9 181.6L535.9 172.6L545.2 188.3L572.2 190.5L597.6 201.7L631.3 203.9L587.4 231.9L616.1 235.3L666.8 237.5L709.0 230.8L715.8 237.5L749.5 264.3L749.5 315.8L739.4 338.2L808.7 320.3L808.7 309.1L850.9 302.4L876.2 271.1L935.3 271.1L947.1 262.1L974.2 217.4L997.8 224.1L1011.3 273.3L957.3 302.4L948.8 318.0L960.6 342.6L937.0 351.6L898.2 362.8L893.1 369.5L891.4 389.6L876.2 409.7L866.1 438.8L859.3 452.2L867.8 488.0L842.4 503.7L810.3 521.6L776.6 561.8L768.1 595.4L783.3 640.1L790.1 678.2L785.0 713.9L773.2 713.9L761.4 693.8L746.2 653.6L746.2 628.9L729.3 608.8L717.5 606.6L700.6 613.3L682.0 597.6L656.7 599.9L631.3 602.1L636.4 628.9L614.4 626.7L590.8 617.8L558.7 613.3L538.4 628.9L513.1 644.6L497.9 673.7L501.3 698.3L469.2 687.1L462.4 662.5L443.9 631.2L430.4 611.1L413.5 611.1L401.7 628.9L378.0 613.3L344.2 566.3L315.5 566.3L315.5 577.5L266.5 577.5L204.1 550.7L165.2 550.7L141.6 517.1L107.8 505.9L84.2 458.9L74.0 432.1L52.1 396.3L41.9 373.9L47.0 338.2L40.2 315.8L48.7 244.2L47.0 226.3L36.9 195.0Z" fill="#EEF2F4" stroke="#C3CFD6" stroke-width="1.2" stroke-linejoin="round" />
+  <path d="M31.8 159.2L31.8 740.8" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1" />
+  <path d="M116.2 159.2L116.2 740.8" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1" />
+  <path d="M200.7 159.2L200.7 740.8" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1" />
+  <path d="M285.1 159.2L285.1 740.8" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1" />
+  <path d="M369.6 159.2L369.6 740.8" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1" />
+  <path d="M454.0 159.2L454.0 740.8" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1" />
+  <path d="M538.4 159.2L538.4 740.8" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1" />
+  <path d="M622.9 159.2L622.9 740.8" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1" />
+  <path d="M707.3 159.2L707.3 740.8" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1" />
+  <path d="M791.8 159.2L791.8 740.8" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1" />
+  <path d="M876.2 159.2L876.2 740.8" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1" />
+  <path d="M960.6 159.2L960.6 740.8" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1" />
+  <path d="M1045.1 159.2L1045.1 740.8" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1" />
+  <path d="M14.9 718.4L1062.0 718.4" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1" />
+  <path d="M14.9 606.6L1062.0 606.6" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1" />
+  <path d="M14.9 494.7L1062.0 494.7" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1" />
+  <path d="M14.9 382.9L1062.0 382.9" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1" />
+  <path d="M14.9 271.1L1062.0 271.1" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1" />
+  <path d="M14.9 159.2L1062.0 159.2" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1" />
+  <ellipse cx="660.0" cy="212.9" rx="52.4" ry="21.2" fill="#C9D9E1" />
+  <ellipse cx="673.5" cy="295.7" rx="15.2" ry="47.0" fill="#C9D9E1" />
+  <ellipse cx="752.9" cy="275.5" rx="22.0" ry="26.8" fill="#C9D9E1" />
+  <ellipse cx="771.5" cy="333.7" rx="38.8" ry="12.3" fill="#C9D9E1" />
+  <ellipse cx="832.3" cy="301.3" rx="27.0" ry="10.1" fill="#C9D9E1" />
+  <circle cx="567.7" cy="271.5" r="2.5" fill="#6B7C86" />
+  <text x="573.7" y="275.0" font-size="10.5" font-weight="600" fill="#4A5D68" style="paint-order: stroke; stroke: rgba(238, 242, 244, 0.95); stroke-width: 3px; stroke-linejoin: round;">Minneapolis</text>
+  <circle cx="633.0" cy="314.2" r="2.5" fill="#6B7C86" />
+  <text x="639.0" y="317.7" font-size="10.5" font-weight="600" fill="#4A5D68" style="paint-order: stroke; stroke: rgba(238, 242, 244, 0.95); stroke-width: 3px; stroke-linejoin: round;">Madison</text>
+  <circle cx="740.3" cy="330.8" r="2.5" fill="#6B7C86" />
+  <text x="746.3" y="334.3" font-size="10.5" font-weight="600" fill="#4A5D68" style="paint-order: stroke; stroke: rgba(238, 242, 244, 0.95); stroke-width: 3px; stroke-linejoin: round;">Detroit</text>
+  <circle cx="687.7" cy="388.0" r="2.5" fill="#6B7C86" />
+  <text x="693.7" y="391.5" font-size="10.5" font-weight="600" fill="#4A5D68" style="paint-order: stroke; stroke: rgba(238, 242, 244, 0.95); stroke-width: 3px; stroke-linejoin: round;">Indianapolis</text>
+  <circle cx="619.5" cy="413.5" r="2.5" fill="#6B7C86" />
+  <text x="625.5" y="417.0" font-size="10.5" font-weight="600" fill="#4A5D68" style="paint-order: stroke; stroke: rgba(238, 242, 244, 0.95); stroke-width: 3px; stroke-linejoin: round;">St. Louis</text>
+  <circle cx="545.5" cy="403.0" r="2.5" fill="#6B7C86" />
+  <text x="551.5" y="406.5" font-size="10.5" font-weight="600" fill="#4A5D68" style="paint-order: stroke; stroke: rgba(238, 242, 244, 0.95); stroke-width: 3px; stroke-linejoin: round;">Kansas City</text>
+  <circle cx="522.7" cy="354.7" r="2.5" fill="#6B7C86" />
+  <text x="528.7" y="358.2" font-size="10.5" font-weight="600" fill="#4A5D68" style="paint-order: stroke; stroke: rgba(238, 242, 244, 0.95); stroke-width: 3px; stroke-linejoin: round;">Omaha</text>
+  <circle cx="561.7" cy="347.3" r="2.5" fill="#6B7C86" />
+  <text x="567.7" y="350.8" font-size="10.5" font-weight="600" fill="#4A5D68" style="paint-order: stroke; stroke: rgba(238, 242, 244, 0.95); stroke-width: 3px; stroke-linejoin: round;">Des Moines</text>
+  <circle cx="498.9" cy="434.6" r="2.5" fill="#6B7C86" />
+  <text x="504.9" y="438.1" font-size="10.5" font-weight="600" fill="#4A5D68" style="paint-order: stroke; stroke: rgba(238, 242, 244, 0.95); stroke-width: 3px; stroke-linejoin: round;">Wichita</text>
+  <circle cx="372.6" cy="357.4" r="2.5" fill="#6B7C86" />
+  <text x="378.6" y="360.9" font-size="10.5" font-weight="600" fill="#4A5D68" style="paint-order: stroke; stroke: rgba(238, 242, 244, 0.95); stroke-width: 3px; stroke-linejoin: round;">Cheyenne</text>
+  <circle cx="509.2" cy="303.5" r="2.5" fill="#6B7C86" />
+  <text x="515.2" y="307.0" font-size="10.5" font-weight="600" fill="#4A5D68" style="paint-order: stroke; stroke: rgba(238, 242, 244, 0.95); stroke-width: 3px; stroke-linejoin: round;">Sioux Falls</text>
+  <circle cx="715.6" cy="403.0" r="2.5" fill="#6B7C86" />
+  <text x="721.6" y="406.5" font-size="10.5" font-weight="600" fill="#4A5D68" style="paint-order: stroke; stroke: rgba(238, 242, 244, 0.95); stroke-width: 3px; stroke-linejoin: round;">Cincinnati</text>
+</svg>

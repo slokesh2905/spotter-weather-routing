@@ -395,11 +395,11 @@ def test_offsets_monotonic_and_last_equals_duration():
 - `TripForm` props: `onSubmit(req: PlanRequest): void; busy: boolean` — Mapbox `SearchBox`/`AddressAutofill` with `country: 'us'`; datetime-local default now+1 h rounded; load default 38,000; interval select 10/25/50 default 25; client-side validation mirrors backend.
 - `App`: on mount `pingHealth()`; on submit fires `useMutation(postPlan)` and `useMutation(postHeatmap)` concurrently; shows `ApiError.detail` in an alert.
 
-- [ ] Step 1: `npm create vite@latest frontend -- --template react-ts`; install deps from Tech Stack; Tailwind init.
-- [ ] Step 2: Vitest failing test `src/lib/risk.test.ts`: `formatDuration(50700) === "14h 05m"`, `formatDuration(59) === "0h 01m"` (round up minutes).
-- [ ] Step 3: `npx vitest run` → FAIL. Step 4: Implement files above. Step 5: `npx vitest run` → PASS; `npm run build` → no TS errors.
-- [ ] Step 6: Manual: `npm run dev` with backend running → submit Chicago→Denver, network tab shows `/api/plan` and `/api/heatmap` started together.
-- [ ] Step 7: Commit `feat(web): scaffold, api client, trip form`.
+- [x] Step 1: `npm create vite@latest frontend -- --template react-ts`; install deps from Tech Stack; Tailwind init.
+- [x] Step 2: Vitest failing test `src/lib/risk.test.ts`: `formatDuration(50700) === "14h 05m"`, `formatDuration(59) === "0h 01m"` (round up minutes).
+- [x] Step 3: `npx vitest run` → FAIL. Step 4: Implement files above. Step 5: `npx vitest run` → PASS; `npm run build` → no TS errors.
+- [x] Step 6: Manual: `npm run dev` with backend running → submit Chicago→Denver, network tab shows `/api/plan` and `/api/heatmap` started together.
+- [x] Step 7: Commit `feat(web): scaffold, api client, trip form`.
 
 ### Task 11: Map, routes, checkpoints, route cards
 
