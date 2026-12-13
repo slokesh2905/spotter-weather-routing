@@ -73,7 +73,10 @@ def _fetch_batch(points: list[LonLat], start: datetime, end: datetime) -> dict[L
         }
     except (requests.RequestException, KeyError, TypeError, ValueError) as exc:
         # Request exception messages can include the API key in the URL.
-        logger.warning("Open-Meteo batch of %d points failed (%s)", len(points), type(exc).__name__)
+        # Log the status (e.g. 429 = quota) but never the URL or body.
+        response = getattr(exc, "response", None)
+        status = f", HTTP {response.status_code}" if response is not None else ""
+        logger.warning("Open-Meteo batch of %d points failed (%s%s)", len(points), type(exc).__name__, status)
         return {}
 
 

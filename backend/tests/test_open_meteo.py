@@ -66,6 +66,24 @@ def test_http_500_omits_failed_batch(weather_http):
     assert len(weather_http.calls) == 1
 
 
+@pytest.mark.parametrize("status", [429, 500])
+def test_failed_batch_warning_logs_http_status(weather_http, caplog, status):
+    weather_http.get(URL, status=status, json={"reason": "Daily API request limit exceeded."})
+    with caplog.at_level("WARNING", logger="trucking.providers.open_meteo"):
+        assert fetch_hourly(POINTS, START, END) == {}
+    assert f"HTTP {status}" in caplog.text
+    assert "HTTPError" in caplog.text
+    assert "Daily API request limit" not in caplog.text
+
+
+def test_non_http_failure_warning_has_no_status(weather_http, caplog):
+    weather_http.get(URL, json={"unexpected": "shape"})
+    with caplog.at_level("WARNING", logger="trucking.providers.open_meteo"):
+        assert fetch_hourly(POINTS, START, END) == {}
+    assert "KeyError" in caplog.text
+    assert "HTTP" not in caplog.text.replace("HTTPError", "")
+
+
 def test_150_points_use_two_batches(weather_http):
     def respond(request):
         query = parse_qs(urlsplit(request.url).query)
