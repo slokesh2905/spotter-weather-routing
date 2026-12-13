@@ -29,8 +29,17 @@ def env_list(name):
 SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
 DEBUG = os.getenv("DEBUG") == "1"
 ALLOWED_HOSTS = env_list("ALLOWED_HOSTS")
+# Render injects the service's public hostname; allow it so health checks never 400.
+if os.getenv("RENDER_EXTERNAL_HOSTNAME"):
+    ALLOWED_HOSTS.append(os.environ["RENDER_EXTERNAL_HOSTNAME"])
 CORS_ALLOWED_ORIGINS = env_list("CORS_ALLOWED_ORIGINS")
 APPEND_SLASH = False
+
+# Render terminates TLS at its proxy and forwards plain HTTP; trust its scheme header.
+# No SECURE_SSL_REDIRECT: Render already redirects HTTP -> HTTPS, and its health check is plain HTTP.
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG
 
 MAPBOX_TOKEN = os.getenv("MAPBOX_TOKEN", "")
 TRUCK_MAX_MPH = float(os.getenv("TRUCK_MAX_MPH", "65"))

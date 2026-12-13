@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: spotter-api
+    runtime: python
+    rootDir: backend
+    plan: free # free instances sleep after ~15 min idle; the web app sends a /api/health warm-up ping on load
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn config.wsgi --workers 2 --threads 4 --timeout 60
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.6
+      - key: DEBUG
+        value: "0"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true # Render creates a random value once; never hard-code it
+      - key: MAPBOX_TOKEN
+        sync: false # secret, set in the Render dashboard (server-side Mapbox token)
+      - key: ALLOWED_HOSTS
+        sync: false # e.g. spotter-api.onrender.com (RENDER_EXTERNAL_HOSTNAME is also allowed automatically)
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false # the Vercel origin(s), comma separated, no trailing slash
+      - key: OPEN_METEO_BASE_URL
+        value: https://api.open-meteo.com/v1/forecast
+      # OPEN_METEO_API_KEY is optional (paid tier only): add it in the dashboard if you have one.

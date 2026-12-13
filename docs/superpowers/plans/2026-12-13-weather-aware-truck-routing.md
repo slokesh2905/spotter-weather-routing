@@ -450,9 +450,9 @@ def test_offsets_monotonic_and_last_equals_duration():
 
 **Files:** Create `render.yaml`, `frontend/vercel.json` (SPA rewrite), `README.md`; Modify `backend/config/settings.py` (prod: `DEBUG` from env, `SECURE_PROXY_SSL_HEADER`, CORS from env).
 
-- [ ] Step 1: `render.yaml`: web service, rootDir `backend`, build `pip install -r requirements.txt`, start `gunicorn config.wsgi --workers 2 --threads 4 --timeout 60`, health check `/api/health`, env vars from Global Constraints.
+- [x] Step 1: `render.yaml`: web service, rootDir `backend`, build `pip install -r requirements.txt`, start `gunicorn config.wsgi --workers 2 --threads 4 --timeout 60`, health check `/api/health`, env vars from Global Constraints.
 - [ ] Step 2: Push to GitHub (new public repo — confirm name with user first); connect Render + Vercel; set env vars; restrict Mapbox public token to the Vercel domain + localhost.
-- [ ] Step 3: README sections: what it does, live URL, screenshots/GIF, architecture diagram (two endpoints), **Interpretations & assumptions** (every call in Part 1: boundaries, No Travel ranking, midpoint coverage, 65 mph cap, tare, sustained wind vs gusts, hour selection, heatmap band, no HOS, US-only, quotas), local setup (backend/frontend commands, env), tests (`python -m pytest`, `npx vitest run`), limitations/future work.
+- [x] Step 3: README sections: what it does, live URL, screenshots/GIF, architecture diagram (two endpoints), **Interpretations & assumptions** (every call in Part 1: boundaries, No Travel ranking, midpoint coverage, 65 mph cap, tare, sustained wind vs gusts, hour selection, heatmap band, no HOS, US-only, quotas), local setup (backend/frontend commands, env), tests (`python -m pytest`, `npx vitest run`), limitations/future work.
 - [ ] Step 4: Release check on the hosted URL: Chicago→Denver 38,000 lb tomorrow 08:00 → 2–3 routes, recommendation with reason, popups, heatmap slider smooth, play works; Dallas→Houston at 10 mi spacing; invalid load shows error; cold-start backend responds after warm-up ping.
 - [ ] Step 5: Commit `docs: readme, deployment config`; tag `v1.0`.
 - [ ] Step 6 (user, manual): record 5–10 min Loom — problem, demo, risk rules & interpretations, code tour (domain → providers → services → UI), tests, trade-offs.
