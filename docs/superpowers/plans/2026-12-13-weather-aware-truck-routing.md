@@ -380,9 +380,9 @@ def test_offsets_monotonic_and_last_equals_duration():
 
 **Interfaces:** Produces `corridor_points(origin: LonLat, dest: LonLat, max_points: int = 300) -> list[LonLat]` (band per Part 1, grid step starts at 0.25° and grows ×1.25 until ≤ max_points, points snapped to the step) and `build_heatmap(origin, dest, departure: datetime, load_lb: int) -> dict` (compact format from Part 1; `risk` values are level ints or `null`; uses `apply_load_rules`-aware `assess` per point/hour with rain/snow from the same hour row). `HeatmapRequestSerializer` = plan fields minus `interval_mi`.
 
-- [ ] Step 1: Failing tests: Chicago→Denver `corridor_points` length ≤ 300 and ≥ 50, contains a point within 30 mi of origin and of destination; 10-mi trip still ≥ 9 points (band min 50 mi); `build_heatmap` with fake `fetch_hourly` → `len(hours) == 49`, every series length 49, `hours[0]` is departure floored (`…T14:00:00Z` for 14:37 departure); wind 47 + load 38,000 → risk value 4; missing point → row of `null`s; endpoint returns 200 and 400 on bad load.
-- [ ] Step 2: Run → FAIL. Step 3: Implement. Step 4: Run full suite → PASS.
-- [ ] Step 5: Commit `feat(api): /api/heatmap 48h corridor grid`.
+- [x] Step 1: Failing tests: Chicago→Denver `corridor_points` length ≤ 300 and ≥ 50, contains a point within 30 mi of origin and of destination; 10-mi trip still ≥ 9 points (band min 50 mi); `build_heatmap` with fake `fetch_hourly` → `len(hours) == 49`, every series length 49, `hours[0]` is departure floored (`…T14:00:00Z` for 14:37 departure); wind 47 + load 38,000 → risk value 4; missing point → row of `null`s; endpoint returns 200 and 400 on bad load.
+- [x] Step 2: Run → FAIL. Step 3: Implement. Step 4: Run full suite → PASS.
+- [x] Step 5: Commit `feat(api): /api/heatmap 48h corridor grid`.
 
 ### Task 10: Frontend skeleton, API client, trip form
 

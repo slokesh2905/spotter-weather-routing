@@ -4,9 +4,10 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
 from trucking.providers.mapbox import NoRouteError, UpstreamError
+from trucking.services.heatmap import build_heatmap
 from trucking.services.plan import plan_trip
 
-from .serializers import PlanRequestSerializer
+from .serializers import HeatmapRequestSerializer, PlanRequestSerializer
 
 
 @require_GET
@@ -28,3 +29,13 @@ def plan(request):
     except UpstreamError as exc:
         return Response({"detail": str(exc)}, status=502)
     return Response(result)
+
+
+@api_view(["POST"])
+def heatmap(request):
+    serializer = HeatmapRequestSerializer(data=request.data)
+    serializer.is_valid(raise_exception=True)
+    data = serializer.validated_data
+    origin, dest = data["origin"], data["destination"]
+    return Response(build_heatmap((origin["lon"], origin["lat"]), (dest["lon"], dest["lat"]),
+                                  data["departure"], data["load_lb"]))
