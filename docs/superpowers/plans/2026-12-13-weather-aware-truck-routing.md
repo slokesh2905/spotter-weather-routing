@@ -349,9 +349,9 @@ def test_offsets_monotonic_and_last_equals_duration():
 - `fetch_directions(coords: list[LonLat], *, alternatives: bool, max_weight_t: float) -> list[RawRoute]` — `GET https://api.mapbox.com/directions/v5/mapbox/driving/{lon,lat;…}` with `alternatives`, `geometries=geojson`, `overview=full`, `annotations=distance,duration`, `max_weight`, `access_token`; when 3 coords also `waypoints=0;2`; segments concatenated across legs. Mapbox `code` `NoRoute`/`NoSegment` → `NoRouteError`; HTTP ≥500/timeout → `UpstreamError`.
 - `get_route_options(origin: LonLat, dest: LonLat, load_lb: int, want: int = 3) -> tuple[list[RawRoute], list[str]]` — algorithm per Part 1 "Getting 3 routes" (detour fractions 0.5, 0.25, 0.75, offset clamp(0.15·L, 15, 80) mi, both sides, ≤4 detour calls, reject >1.5× primary or similarity ≥0.85 vs any accepted). Warning copy: `"Only {n} distinct route(s) found for this trip."`. Origin within 0.5 mi of destination → `NoRouteError("Origin and destination are the same place.")`.
 
-- [ ] Step 1: Failing tests (`responses` with canned Mapbox JSON built by a small fixture helper): `max_weight_tonnes(38000) == 33.11`, `max_weight_tonnes(250000) == 100`; Mapbox returns 3 routes → exactly 1 HTTP call, 3 routes, sources all `"mapbox"`; returns 1 → detour calls made, distinct detour accepted with `source=="detour"`; detour identical to primary → rejected; detour 1.6× longer → rejected; all rejected → 1 route + warning `"Only 1 distinct route(s) found for this trip."` (Review Focus 4); `NoRoute` code → `NoRouteError`; same origin/dest → `NoRouteError`.
-- [ ] Step 2: Run → FAIL. Step 3: Implement. Step 4: Run → PASS.
-- [ ] Step 5: Commit `feat(routing): mapbox alternatives with detour fallback and dedupe`.
+- [x] Step 1: Failing tests (`responses` with canned Mapbox JSON built by a small fixture helper): `max_weight_tonnes(38000) == 33.11`, `max_weight_tonnes(250000) == 100`; Mapbox returns 3 routes → exactly 1 HTTP call, 3 routes, sources all `"mapbox"`; returns 1 → detour calls made, distinct detour accepted with `source=="detour"`; detour identical to primary → rejected; detour 1.6× longer → rejected; all rejected → 1 route + warning `"Only 1 distinct route(s) found for this trip."` (Review Focus 4); `NoRoute` code → `NoRouteError`; same origin/dest → `NoRouteError`.
+- [x] Step 2: Run → FAIL. Step 3: Implement. Step 4: Run → PASS.
+- [x] Step 5: Commit `feat(routing): mapbox alternatives with detour fallback and dedupe`.
 
 ### Task 8: Plan service + `/api/plan`
 
