@@ -11,7 +11,7 @@ def load_settings(monkeypatch):
     """Import a fresh copy of config/settings.py under the given environment."""
 
     def load(**env):
-        for name in ("DEBUG", "ALLOWED_HOSTS", "CORS_ALLOWED_ORIGINS", "RENDER_EXTERNAL_HOSTNAME"):
+        for name in ("DEBUG", "ALLOWED_HOSTS", "CORS_ALLOWED_ORIGINS", "RENDER_EXTERNAL_HOSTNAME", "CACHE_BACKEND"):
             monkeypatch.delenv(name, raising=False)
         monkeypatch.setenv("DJANGO_SECRET_KEY", "test-secret")
         for name, value in env.items():
@@ -53,3 +53,13 @@ def test_secure_cookies_only_outside_debug(load_settings):
     assert load_settings(DEBUG="0").CSRF_COOKIE_SECURE is True
     assert load_settings(DEBUG="1").SESSION_COOKIE_SECURE is False
     assert load_settings(DEBUG="1").CSRF_COOKIE_SECURE is False
+
+
+def test_cache_is_local_memory_by_default(load_settings):
+    assert load_settings(DEBUG="1").CACHES["default"]["BACKEND"].endswith("LocMemCache")
+
+
+def test_cache_can_be_a_shared_database_table(load_settings):
+    cache = load_settings(DEBUG="0", CACHE_BACKEND="db").CACHES["default"]
+    assert cache["BACKEND"] == "django.core.cache.backends.db.DatabaseCache"
+    assert cache["LOCATION"] == "spotter_cache"

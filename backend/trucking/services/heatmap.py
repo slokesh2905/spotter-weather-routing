@@ -11,7 +11,7 @@ def _grid_axis(low: float, high: float, step: float):
     return (i * step for i in range(ceil(low / step), floor(high / step) + 1))
 
 
-def corridor_points(origin: LonLat, dest: LonLat, max_points: int = 300) -> list[LonLat]:
+def corridor_points(origin: LonLat, dest: LonLat, max_points: int = 120) -> list[LonLat]:
     if max_points < 1:
         raise ValueError("max_points must be positive")
     # Project the straight line into local east/north miles at its mean latitude.

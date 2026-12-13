@@ -46,9 +46,18 @@ TRUCK_MAX_MPH = float(os.getenv("TRUCK_MAX_MPH", "65"))
 OPEN_METEO_BASE_URL = os.getenv("OPEN_METEO_BASE_URL", "https://api.open-meteo.com/v1/forecast")
 OPEN_METEO_API_KEY = os.getenv("OPEN_METEO_API_KEY", "")
 
-CACHES = {
-    "default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"},
-}
+# CACHE_BACKEND=db shares one cache across gunicorn workers (table created by `createcachetable`).
+if os.getenv("CACHE_BACKEND") == "db":
+    CACHES = {
+        "default": {
+            "BACKEND": "django.core.cache.backends.db.DatabaseCache",
+            "LOCATION": "spotter_cache",
+        },
+    }
+else:
+    CACHES = {
+        "default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"},
+    }
 
 
 # Application definition

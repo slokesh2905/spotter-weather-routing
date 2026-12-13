@@ -88,7 +88,7 @@ The brief leaves several things open. Every call below is deliberate, implemente
 ### Corridor heatmap
 
 - **Band.** The corridor is a band around the origin→destination straight line, with half-width `max(50 mi, 20% of the straight-line distance)`, extended 30 mi past each end. It is independent of the routes, which is why it can load in parallel.
-- **Grid.** Spacing is chosen so the band holds at most about 300 points (minimum 0.25°), with points snapped to the grid.
+- **Grid.** Spacing is chosen so the band holds at most 120 points (minimum 0.25°), with points snapped to the grid. This keeps the free Open-Meteo quota workable; a Chicago → Denver corridor is about 110 points.
 - **Frames.** 49 hourly frames: hour 0 is the departure floored to the hour, through hour 48. The default layer is combined risk with the load rules applied. A dropdown switches to raw Wind, Rain or Snow.
 - **Slider semantics.** Hour 0 is the departure time. The truck marker shows where the selected route's truck is at `departure + hour`, and is hidden after arrival.
 
@@ -98,8 +98,8 @@ The brief leaves several things open. Every call below is deliberate, implemente
 - **Departure window.** Departure must be between 15 minutes ago and 7 days ahead. That keeps `departure + 48 h` and all ETAs inside Open-Meteo's 16-day forecast horizon.
 - **Units.** mph, inches and pounds throughout. Load must be 1–80,000 lb. Spacing must be 10, 25 or 50 mi.
 - **Time zones.** The API normalises any departure offset to UTC and returns ISO-8601 `Z` timestamps. The UI shows browser-local times with the zone labelled.
-- **Open-Meteo quota and caching.** The free tier allows roughly 10,000 location-calls a day, so caching matters. Requests are batched (up to 100 coordinates), made in parallel, and cached in Django's cache for 1 hour. The key is the coordinate snapped to 0.1° plus the forecast window, so neighbouring checkpoints share one lookup. On a 429 or 5xx the app serves the cache if it has the data, and otherwise marks the checkpoints `unknown` and shows a warning. The request still succeeds. `OPEN_METEO_BASE_URL` and `OPEN_METEO_API_KEY` switch it to a paid tier.
-- **The cache is per process.** It is Django's local-memory cache, and the Render service runs 2 gunicorn workers, so each worker keeps its own copy and a restart clears it. A shared cache such as Redis would be the next step if quota became a problem.
+- **Open-Meteo quota and caching.** The free tier allows roughly 10,000 location-calls a day, so caching matters. Requests are batched (up to 100 coordinates), made in parallel, and cached for 1 hour. The key is the coordinate snapped to 0.1° plus the forecast window, so neighbouring checkpoints share one lookup. On Render the cache is a database table (`CACHE_BACKEND=db`), so both gunicorn workers share it. On a 429 or 5xx the app serves the cache if it has the data, and otherwise marks the checkpoints `unknown` and shows a warning. The request still succeeds. `OPEN_METEO_BASE_URL` and `OPEN_METEO_API_KEY` switch it to a paid tier.
+- **The cache is shared but not durable.** It is a database table on the free instance's disk, so a redeploy or restart empties it. Local development uses Django's local-memory cache. A paid Redis-style cache would be the next step if the quota became a problem again.
 
 ## Local setup
 
@@ -174,6 +174,6 @@ Render's free instances sleep when idle. The web app sends a `GET /api/health` w
 - No Hours-of-Service breaks, so long-trip ETAs are optimistic.
 - Forecasts only. There is no live traffic, closure or incident data.
 - Detour routes are geometric guesses, so they may be unusual roads; they are labelled `detour`.
-- The weather cache is per worker. A shared cache would stretch the Open-Meteo quota further.
+- The weather cache lives on the free instance's disk, so it resets on each deploy.
 - US trips only, imperial units only.
 - Weather is sampled at checkpoints, so a narrow storm cell between two checkpoints can be missed. The 10-mile option narrows that gap.

@@ -15,7 +15,7 @@ LAYERS = ("risk", "wind", "rain", "snow")
 
 def test_chicago_denver_corridor():
     points = heatmap.corridor_points(CHICAGO, DENVER)
-    assert 50 <= len(points) <= 300
+    assert 50 <= len(points) <= 120
     assert len(points) == len(set(points))
     for end in (CHICAGO, DENVER):
         assert min(haversine_mi(end, p) for p in points) < 30
