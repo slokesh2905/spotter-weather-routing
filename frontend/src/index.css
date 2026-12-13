@@ -23,12 +23,12 @@ button, summary { cursor: pointer; }
 .field-control[aria-invalid=true], .place-control[data-invalid=true] { @apply border-invalid; }
 .field-message { @apply mt-0.5 min-h-5 text-label text-invalid font-semibold; }
 .unit { @apply absolute inset-y-0 right-3.5 flex items-center text-small text-white/70 pointer-events-none; }
-.press { transition: transform 120ms var(--ease-out), background-color 120ms var(--ease-out); }
+.press { touch-action: manipulation; transition: transform 120ms var(--ease-out), background-color 120ms var(--ease-out); }
 .press:not(:disabled):active { transform: scale(0.97); }
 .swap-button { @apply absolute right-5 top-18 z-10 size-11 grid place-items-center rounded-full border border-white/30 bg-menu; }
-.spacing-options { @apply relative grid grid-cols-3 bg-white/8 rounded-panel h-11.5 p-[3px]; }
+.spacing-options { @apply relative grid grid-cols-3 bg-white/8 rounded-panel p-[3px]; }
 .spacing-pill { @apply absolute inset-y-[3px] left-[3px] bg-action rounded-[9px] shadow-sm; width: calc((100% - 6px) / 3); transition: transform 200ms var(--ease-in-out); }
-.spacing-choice { @apply relative grid place-items-center rounded-option cursor-pointer text-base text-white; }
+.spacing-choice { @apply relative grid min-h-11 place-items-center rounded-option cursor-pointer text-base text-white; }
 .spacing-choice:has(:focus-visible) { outline: 2px solid var(--color-action); outline-offset: 2px; }
 .plan-button { @apply h-12 w-full rounded-panel bg-action text-action-ink font-extrabold disabled:bg-white/12 disabled:text-white/60 disabled:font-normal disabled:cursor-not-allowed; }
 .sample-button { @apply block min-h-11 mx-auto mt-2.5 px-2 text-base text-white; }
@@ -43,10 +43,41 @@ button, summary { cursor: pointer; }
 .risk-guide thead th:not(:first-child) { border-top: 3px solid; }
 .risk-guide td { @apply bg-white/5; }
 @media (max-width: 70rem) { .workspace { grid-template-columns: var(--spacing-sidebar-tablet) 1fr; } }
-@media (max-width: 40rem) {
-  .workspace { @apply flex flex-col; }
-  .sidebar { @apply h-auto; }
-  .map-overview { @apply min-h-64; }
+@media (max-width: 640px) {
+  .workspace { --sheet-peek: 150px; display: block; position: relative; height: 100dvh; overflow: clip; }
+  .map-overview { width: 100%; height: 100%; }
+  .planner-sheet {
+    @apply absolute inset-0 z-10 bg-navy rounded-t-drawer outline-none;
+    box-shadow: 0 -8px 32px rgb(0 0 0 / 28%);
+  }
+  .planner-sheet[data-vaul-drawer] { touch-action: auto; }
+  .planner-sheet .sheet-handle {
+    @apply relative grid w-full h-11 place-items-center bg-transparent opacity-100 cursor-grab;
+    touch-action: none;
+  }
+  .sheet-handle::before { content: ''; width: 36px; height: 5px; border-radius: 3px; background: rgb(255 255 255 / 35%); }
+  .sheet-handle:active { cursor: grabbing; }
+  .sheet-scroll {
+    height: calc(100% - var(--snap-point-height) - 44px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .sheet-scroll header { padding-top: 0; padding-bottom: 8px; }
+  .planner-sheet:not([data-snap=full]) :is(.route-list, .route-skeletons) {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: -1.25rem;
+    padding: 4px 1.25rem 12px;
+  }
+  .planner-sheet:not([data-snap=full]) :is(.route-list, .route-skeletons) > * {
+    flex: 0 0 min(304px, 88%);
+    scroll-snap-align: center;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }

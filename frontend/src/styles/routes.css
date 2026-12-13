@@ -94,10 +94,19 @@
   .plan-button:not(:disabled):hover { background: var(--color-action-hover); }
   .sample-button:hover { text-decoration: underline; }
 }
-@media (max-width: 40rem) {
-  .map-overview { height: 65dvh; }
-  .risk-legend { @apply top-2 right-2 w-auto px-2 py-1.5 text-caption; }
-  .map-tools { top: auto; bottom: 5.5rem; }
+@media (max-width: 640px) {
+  .risk-legend { @apply w-42; }
+  .map-tools { top: 200px; }
+  .forecast-placeholder { bottom: calc(var(--sheet-peek) + 12px); }
+}
+@media (max-width: 70rem) {
+  /* Keep the provider controls reachable above the forecast bar and sheet. */
+  .map-overview .mapboxgl-ctrl-bottom-left { top: 4px; bottom: auto; }
+  .map-overview .mapboxgl-ctrl-bottom-right { top: 48px; bottom: auto; left: 4px; right: auto; }
+  .map-overview .mapboxgl-ctrl-logo { min-width: 44px; min-height: 44px; background-position: left center; }
+  .map-overview .mapboxgl-ctrl-attrib-button { width: 44px; height: 44px; background-size: 24px; }
+  .map-overview .mapboxgl-ctrl-attrib.mapboxgl-compact { min-width: 44px; min-height: 44px; }
+  .map-overview .mapboxgl-ctrl-attrib-inner a { display: inline-grid; min-width: 44px; min-height: 44px; align-items: center; }
 }
 @media (prefers-reduced-motion: reduce) {
   .stagger-card, .card-content, .checkpoint-detail, .warning-banner, .spinner,

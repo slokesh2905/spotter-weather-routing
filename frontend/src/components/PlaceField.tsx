@@ -20,7 +20,8 @@ const theme = {
   cssText: `
     .SearchBox { height: 2.75rem; background: transparent; box-shadow: none; border: 0; }
     .SearchIcon { display: none; }
-    .Input, .Input:focus { height: calc(2.75rem - 2px); padding-left: 0.75rem; color: white; font: inherit; font-size: 1rem; border: 0; outline: none; background: transparent; }
+    .Input, .Input:focus { height: 2.75rem; padding-left: 0.75rem; color: white; font: inherit; font-size: 1rem; border: 0; outline: none; background: transparent; }
+    .SearchBox button { min-width: 2.75rem; min-height: 2.75rem; }
     .Input::placeholder { color: rgb(255 255 255 / 58%); }
     .Results { padding: 0.25rem; border: 1px solid var(--color-field-border); }
     .Suggestion { min-height: 2.75rem; border-radius: var(--radius-option); }

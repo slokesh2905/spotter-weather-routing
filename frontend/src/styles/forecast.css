@@ -37,12 +37,11 @@
 @media (max-width: 70rem) {
   .forecast-tick[data-halfday=false] span { display: none; }
 }
-@media (max-width: 40rem) {
-  .forecast-controls { @apply inset-x-2 px-4 bottom-2; }
+@media (max-width: 640px) {
+  .forecast-controls { @apply px-4 pt-3 pb-1.5; bottom: calc(var(--sheet-peek) + 12px); }
   .forecast-readout { @apply basis-full order-first; }
   .forecast-readout strong { @apply text-base; }
   .forecast-tick[data-day=false] span { display: none; }
-  .map-tools { bottom: 11rem; }
 }
 @media (prefers-reduced-transparency: reduce) {
   .forecast-button, .weather-grid > div { background-color: white; }

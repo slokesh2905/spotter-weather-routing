@@ -7,6 +7,7 @@ import { TripForm } from './components/TripForm'
 import { RiskGuide } from './components/RiskGuide'
 import { RouteCards } from './components/RouteCards'
 import { MapView } from './components/MapView'
+import { PlannerPanel, type SheetSnap } from './components/PlannerPanel'
 
 function ErrorCard({ error, forecast, onAction }: { error: Error; forecast?: boolean; onAction(): void }) {
   const edit = !forecast && error instanceof ApiError && (error.status === 422 || error.status === 400)
@@ -28,6 +29,7 @@ export default function App() {
   const [selected, setSelected] = useState<string>()
   const [hovered, setHovered] = useState<string>()
   const [editing, setEditing] = useState(false)
+  const [sheetSnap, setSheetSnap] = useState<SheetSnap>('full')
   const [previousResults, setPreviousResults] = useState(false)
   const [slow, setSlow] = useState(false)
   const [heatLayer, setHeatLayer] = useState<HeatLayer>('risk')
@@ -42,6 +44,7 @@ export default function App() {
     if (plan.data) setPreviousResults(true)
     setSlow(false)
     setEditing(false)
+    setSheetSnap('half')
     setSelected(undefined)
     setHovered(undefined)
     setHeatLayer('risk')
@@ -51,11 +54,15 @@ export default function App() {
   }
 
   const trip = plan.variables
+  function editTrip(open: boolean) {
+    setEditing(open)
+    setSheetSnap(open ? 'full' : 'half')
+  }
   const selectedId = selected ?? plan.data?.recommendation.route_id
   const showChip = trip && (plan.isSuccess || plan.isError)
   return (
     <main className="workspace">
-      <section className="sidebar" aria-label="Trip planner">
+      <PlannerPanel snap={sheetSnap} onSnap={setSheetSnap}>
         <header className="flex items-center gap-3 px-5 pt-5 pb-3">
           <div className="app-logo" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -66,7 +73,7 @@ export default function App() {
         </header>
         {showChip && <div className="trip-chip">
           <span>{trip.origin.label.split(',')[0]} → {trip.destination.label.split(',')[0]} · {formatEta(trip.departure)} · {trip.load_lb.toLocaleString('en-US')} lb · every {trip.interval_mi} mi</span>
-          <button className="press" aria-expanded={editing} onClick={() => setEditing(!editing)}>{editing ? 'Close' : 'Edit'}</button>
+          <button className="press" aria-expanded={editing} onClick={() => editTrip(!editing)}>{editing ? 'Close' : 'Edit'}</button>
         </div>}
         <div hidden={Boolean(showChip && !editing)}><TripForm onSubmit={submit} busy={plan.isPending} active={!showChip || editing} /></div>
         {!plan.isIdle && <div className="result-panel">
@@ -74,7 +81,7 @@ export default function App() {
             <span className="spinner" /><p>Waking up the server — the first request can take up to a minute.</p>
           </div>}
           {plan.error && trip && <ErrorCard error={plan.error} onAction={() => {
-            if (plan.error instanceof ApiError && [400, 422].includes(plan.error.status)) setEditing(true)
+            if (plan.error instanceof ApiError && [400, 422].includes(plan.error.status)) editTrip(true)
             else submit(trip)
           }} />}
           {plan.data && heatmap.error && heatmap.variables && <ErrorCard forecast error={heatmap.error}
@@ -86,7 +93,7 @@ export default function App() {
           </div>}
         </div>}
         <RiskGuide />
-      </section>
+      </PlannerPanel>
       <MapView plan={plan.data} selectedId={selectedId} onSelect={setSelected} hoveredId={hovered} onHover={setHovered}
         trip={trip} loading={plan.isPending} error={plan.isError} heatmap={heatmap.data} heatLayer={heatLayer} onLayer={setHeatLayer}
         forecastPending={plan.isSuccess && heatmap.isPending} />

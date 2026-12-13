@@ -68,6 +68,8 @@ export function fitTrip(map: RouteMap, plan?: PlanResponse) {
   const { clientWidth, clientHeight } = map.getContainer()
   const horizontal = Math.min(144, clientWidth / 6)
   const vertical = Math.min(80, clientHeight / 6)
-  map.fitBounds([min, max], { padding: { left: horizontal, right: horizontal, top: vertical, bottom: vertical },
+  // Center routes in the map visible above the mobile results sheet.
+  const bottom = matchMedia('(max-width: 640px)').matches ? vertical + clientHeight * 0.32 : vertical
+  map.fitBounds([min, max], { padding: { left: horizontal, right: horizontal, top: vertical, bottom },
     maxZoom: 14, duration: 0 })
 }

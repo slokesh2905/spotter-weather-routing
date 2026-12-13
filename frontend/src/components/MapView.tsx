@@ -80,7 +80,12 @@ export const MapView = forwardRef<MapRef, Props>(function MapView({
   useEffect(() => {
     if (!map) return
     setRouteData(map, plan)
-    if (plan) fitTrip(map, plan)
+    if (!plan) return
+    fitTrip(map, plan)
+    const mobile = matchMedia('(max-width: 640px)')
+    const refit = () => { map.resize(); fitTrip(map, plan) }
+    mobile.addEventListener('change', refit)
+    return () => mobile.removeEventListener('change', refit)
   }, [map, plan])
   useEffect(() => {
     if (map) styleRoutes(map, selected, hoveredId)
@@ -95,11 +100,28 @@ export const MapView = forwardRef<MapRef, Props>(function MapView({
     const features = event.features ?? []
     // Shared endpoints can belong to every route. Prefer the currently selected checkpoint.
     return features.find(f => f.layer?.id === checkpointLayer && f.properties?.id === selected)
-      ?? features.find(f => f.layer?.id === checkpointLayer) ?? features[0]
+      ?? features.find(f => f.layer?.id === checkpointLayer) ?? features.at(0)
   }
 
   function click(event: MapMouseEvent) {
-    const feature = hit(event)
+    let feature = hit(event)
+    if (map && plan && matchMedia('(pointer: coarse)').matches && feature?.layer?.id !== checkpointLayer) {
+      // Keep dots small on the map while giving each checkpoint a 44px touch target.
+      const { x, y } = event.point
+      const nearby = map.queryRenderedFeatures([[x - 22, y - 22], [x + 22, y + 22]], { layers: interactiveLayers })
+      let closest = Infinity
+      for (const candidate of nearby) {
+        if (candidate.layer?.id !== checkpointLayer || candidate.geometry.type !== 'Point') continue
+        const [lng, lat] = candidate.geometry.coordinates
+        const pixel = map.project([lng, lat])
+        const distance = Math.hypot(pixel.x - x, pixel.y - y)
+        if (distance <= 22 && (distance < closest || (distance === closest && candidate.properties?.id === selected))) {
+          closest = distance
+          feature = candidate
+        }
+      }
+      feature ??= nearby.find(f => f.layer?.id === selectedLayer || f.layer?.id === routeLayer)
+    }
     const route = plan?.routes.find(r => r.id === feature?.properties?.id)
     if (!route || !feature || !plan) { setOpen(undefined); return }
     onSelect(route.id)

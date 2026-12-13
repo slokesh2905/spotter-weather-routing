@@ -439,6 +439,13 @@ def test_offsets_monotonic_and_last_equals_duration():
 | Intel UHD Graphics, Direct3D 11 | 142.3 (570 frames / 4.007 s) | 144.3 | ForecastReadout only, 563 commits | 0 / 0 |
 | SwiftShader, software WebGL | 39.1 (157 frames / 4.017 s) | 36.8 | ForecastReadout only, 156 commits | 0 / 0 |
 
+### Prototype screen 14: Responsive trip planner
+
+- [x] At 1024 × 768, use a 320 px sidebar and a 704 px map. At widths up to and including 640 px, put the same trip editor and results in a nonmodal Vaul bottom sheet.
+- [x] Support peek, half and full snap points with momentum flicks and an accessible handle. Open the editor at full height and show results at half height. At 390 × 844, the visible sheet heights are 150, 444 and 776 px.
+- [x] Use a 304 px horizontal scroll-snap carousel at half height and stacked cards at full height. Keep the forecast bar 12 px above peek and provide touch targets of at least 44 px.
+- [x] Verify both sizes in Chrome device mode with local provider fixtures. Exercise touch flicks, route selection, forecast layer changes, and draft preservation across the 640 px breakpoint in `frontend/tests/responsive_device.py`.
+
 ### Task 13: Deploy, README, release check
 
 **Files:** Create `render.yaml`, `frontend/vercel.json` (SPA rewrite), `README.md`; Modify `backend/config/settings.py` (prod: `DEBUG` from env, `SECURE_PROXY_SSL_HEADER`, CORS from env).
